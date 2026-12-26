@@ -1,6 +1,6 @@
 const prefix = 'sermon-outlines-';
 // Bump the version whenever the library changes.
-const version = prefix + '1';
+const version = prefix + '2';
 const assets = ['index.html', 'sermon.html', 'blueprint-for-spiritual-success.html',
   'when-god-asks-us-to-let-go.pdf', 'blueprint-for-spiritual-success.pdf'];
 const urls = assets.map(file => new URL(file, self.registration.scope).href);

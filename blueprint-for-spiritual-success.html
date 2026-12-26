@@ -15,7 +15,7 @@
     --accent: #793e2c;
     --line: #d8cbbb;
     --script-size: 1.25rem;
-    --toolbar-height: 8rem;
+
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
@@ -38,14 +38,14 @@
     --line: #5c4a3e;
   }
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-padding-top: calc(var(--toolbar-height) + 1rem); }
+  html { scroll-padding-top: 1rem; }
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; }
   [hidden] { display: none !important; }
   a { color: var(--accent); text-underline-offset: .18em; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .skip { position: absolute; z-index: 3; top: .5rem; left: 1rem; background: var(--paper); padding: .75rem; transform: translateY(-200%); }
   .skip:focus { transform: none; }
-  .toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .toolbar { background: var(--paper); border-bottom: 1px solid var(--line); }
   .toolbar-inner {
     display: flex;
     flex-wrap: wrap;
@@ -308,7 +308,7 @@
 </main>
 <script>
   const root = document.documentElement;
-  const toolbar = document.querySelector('.toolbar');
+
   const jump = document.querySelector('#jump');
   const smaller = document.querySelector('#smaller');
   const larger = document.querySelector('#larger');
@@ -372,9 +372,9 @@
 
   document.querySelector('.controls').hidden = false;
   document.querySelector('.jump').hidden = false;
-  const measureToolbar = () => root.style.setProperty('--toolbar-height', toolbar.offsetHeight + 'px');
-  new ResizeObserver(measureToolbar).observe(toolbar);
-  measureToolbar();
+
+
+
   syncTheme();
   syncSize();
   syncRoute();
