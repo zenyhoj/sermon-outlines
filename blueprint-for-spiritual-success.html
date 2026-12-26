@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Blueprint for Spiritual Success</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #faf7f0;
+    --panel: #f1e9dd;
+    --ink: #28231e;
+    --muted: #5f554a;
+    --accent: #793e2c;
+    --line: #d8cbbb;
+    --script-size: 1.25rem;
+    --toolbar-height: 8rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+      --paper: #201b18;
+      --panel: #302721;
+      --ink: #f5e9dc;
+      --muted: #d1bfb0;
+      --accent: #f3b79c;
+      --line: #5c4a3e;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #201b18;
+    --panel: #302721;
+    --ink: #f5e9dc;
+    --muted: #d1bfb0;
+    --accent: #f3b79c;
+    --line: #5c4a3e;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: calc(var(--toolbar-height) + 1rem); }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; }
+  [hidden] { display: none !important; }
+  a { color: var(--accent); text-underline-offset: .18em; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .skip { position: absolute; z-index: 3; top: .5rem; left: 1rem; background: var(--paper); padding: .75rem; transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+  .toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .toolbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    max-width: 61rem;
+    padding: .55rem clamp(.75rem, 3vw, 1.5rem);
+    margin: auto;
+  }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+  button, select, .pdf-download {
+    min-height: 44px;
+    border-radius: .4rem;
+    padding: .42rem .65rem;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: var(--paper);
+    font: 600 .875rem/1.25 system-ui, sans-serif;
+  }
+  .pdf-download { display: inline-flex; align-items: center; text-decoration: none; }
+  button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--panel); }
+  button, select { cursor: pointer; }
+  button { min-width: 44px; }
+  button:disabled { opacity: .55; cursor: default; }
+  .jump { flex: 1 1 12rem; min-width: 0; }
+  .jump select { width: 100%; }
+  main { max-width: 51rem; margin: auto; padding: 0 clamp(1rem, 4vw, 2.25rem) 6rem; }
+  article { font: var(--script-size)/1.58 Georgia, serif; overflow-wrap: anywhere; }
+  .hero { padding: clamp(2rem, 6vw, 4.5rem) 0 1.8rem; border-bottom: 1px solid var(--line); }
+  .reference, .scripture-title { color: var(--accent); font: 700 .85em/1.4 system-ui, sans-serif; }
+  h1, h2, h3, h4, p, blockquote, figure { margin: 0; }
+  h1 { font-size: clamp(2rem, 5vw + .5rem, 4rem); line-height: 1.04; letter-spacing: -.035em; margin: .4em 0 .18em; }
+  h2 { font-size: 1.65em; line-height: 1.14; letter-spacing: -.025em; }
+  h3 { color: var(--accent); font: 700 1.03em/1.3 system-ui, sans-serif; margin: 1.8em 0 .55em; }
+  h4 { font-size: 1em; margin: 1em 0 .4em; }
+  .subtitle { color: var(--muted); font-size: 1.1em; line-height: 1.32; margin-top: .4em; }
+  .metadata { margin-top: 1.25em; font-size: .94em; }
+  .metadata p + p { margin-top: .5em; }
+  .outline { margin-top: 1.35em; }
+  .outline p { font: 700 .8em/1.3 system-ui, sans-serif; }
+  .outline ul { display: flex; flex-wrap: wrap; gap: .35rem .85rem; list-style: none; padding: 0; margin: .4rem 0 0; }
+  .outline a { display: inline-flex; align-items: center; min-height: 44px; font: 650 .8em/1.3 system-ui, sans-serif; }
+  .timing { margin-top: 1.1em; border: 1px solid var(--line); border-radius: .45rem; padding: .45em .85em; }
+  .timing summary { color: var(--accent); cursor: pointer; padding: .45em 0; }
+  .timing dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3em .65em; margin: .5em 0; }
+  .timing dd { margin: 0; text-align: end; }
+  .timing p { color: var(--muted); font-size: .9em; margin-bottom: .45em; }
+  .sermon-section { padding-top: clamp(1.8rem, 5vw, 3.25rem); }
+  .sermon-section + .sermon-section { margin-top: 2.4em; border-top: 1px solid var(--line); }
+  .section-heading { margin-bottom: .95em; }
+  .sermon-section:focus-visible { outline: none; }
+  .sermon-section:focus-visible .section-heading h2 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .15em; }
+  .sermon-section > p + p { margin-top: .7em; }
+  figure, .one-liners, .transition, table { margin: 1em 0; }
+  figure, .transition, .reflection { padding: .75em .9em; background: var(--panel); border-inline-start: 3px solid var(--accent); }
+  figure blockquote { margin-top: .35em; }
+  blockquote p + p { margin-top: .5em; }
+  .one-liners { padding-inline-start: 1.35em; }
+  .one-liners li + li { margin-top: .35em; }
+  .transition { color: var(--muted); }
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .9em; }
+  th, td { padding: .55em .6em; border: 1px solid var(--line); vertical-align: top; text-align: start; }
+  thead, tbody th { background: var(--panel); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 42rem) {
+    .toolbar-inner { justify-content: space-between; column-gap: .4rem; }
+    .jump { flex-basis: 100%; }
+  }
+  @media (max-width: 22rem) {
+    .timing dl { grid-template-columns: 1fr; }
+    .timing dd { text-align: start; color: var(--muted); }
+  }
+  @media print {
+    :root, :root[data-theme], :root:not([data-theme]) {
+      color-scheme: light;
+      --paper: #fff;
+      --panel: #f1e9dd;
+      --ink: #28231e;
+      --muted: #5f554a;
+      --accent: #793e2c;
+      --line: #d8cbbb;
+    }
+    .toolbar, .outline, .skip { display: none !important; }
+    main { max-width: none; padding: 0; }
+    @page { size: letter; margin: .6in; @bottom-center { content: counter(page); font: 9pt system-ui, sans-serif; } }
+    article { font-size: 12pt; line-height: 1.45; }
+    .hero { padding: 0 0 1rem; }
+    .sermon-section { padding-top: 1.25rem; }
+    .sermon-section + .sermon-section { margin-top: 1.25rem; }
+    h1, h2, h3, h4 { break-after: avoid; }
+    details, figure, table, .section-heading, .reflection, #v2-closing { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#sermon">Skip to sermon</a>
+<header class="toolbar">
+  <div class="toolbar-inner">
+    <div class="controls" hidden>
+      <button type="button" id="smaller" aria-label="Decrease sermon text size">A−</button>
+      <button type="button" id="larger" aria-label="Increase sermon text size">A+</button>
+      <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">Dark</button>
+    </div>
+    <label class="jump" hidden>
+      <span class="sr-only">Jump to a sermon section</span>
+      <select id="jump">
+        <option value="">Jump to section…</option>
+<option value="intro">Introduction</option>
+<option value="joy">I. Joy in Service</option>
+<option value="perseverance">II. Perseverance in Hardships</option>
+<option value="confidence">III. Confidence in Christ's Finished Work</option>
+<option value="conclusion">Conclusion</option>
+<option value="closing">Closing Question</option>      </select>
+    </label>
+    <a class="pdf-download" href="blueprint-for-spiritual-success.pdf" download>Download PDF</a>
+  </div>
+</header>
+<main id="sermon" tabindex="-1">
+
+<article id="v2" aria-labelledby="v2-title"><header class="hero">
+<p class="reference">Hebrews 12:2 (KJV)</p><h1 id="v2-title">Blueprint for Spiritual Success</h1><p class="subtitle">Following the Example of Christ in Faithful Christian Service</p>
+<figure><blockquote>Looking unto Jesus the author and finisher of our faith; who for the joy that was set before him endured the cross, despising the shame, and is set down at the right hand of the throne of God.</blockquote></figure><div class="metadata"><p><strong>Central Truth:</strong> Spiritual success is not achieved through our own strength but through joyful service, faithful perseverance, and unwavering confidence in the finished work of Jesus Christ.</p><p>Suggested Preaching Duration: 30–40 minutes, including Scripture readings.</p></div>
+<nav class="outline" aria-label="Sermon outline"><p>Sermon outline</p><ul><li><a href="#v2-intro">Introduction</a></li><li><a href="#v2-joy">I. Joy in Service</a></li><li><a href="#v2-perseverance">II. Perseverance in Hardships</a></li><li><a href="#v2-confidence">III. Confidence in Christ's Finished Work</a></li><li><a href="#v2-conclusion">Conclusion</a></li><li><a href="#v2-closing">Closing Question</a></li></ul></nav></header>
+<section class="sermon-section" id="v2-intro" tabindex="-1" aria-labelledby="v2-intro-heading"><header class="section-heading"><h2 id="v2-intro-heading">INTRODUCTION</h2></header>
+<p>A blueprint is a detailed plan or guide for building something or achieving a particular goal.</p>
+<p>Sa kalibutan, naa tay mga ginasunod nga pamaagi aron mahimong successful ug molambo sa kinabuhi.</p>
+<p>We go to school to find a good job, establish businesses, and work hard to provide a comfortable life for our families.</p>
+<p>Unsay purpose? Aron mahimong haruhay ang atong pagkinabuhi.</p>
+<p>There is nothing wrong with pursuing material success. However, when you become a child of God, your life is no longer simply about material things but, more importantly, about spiritual things.</p>
+<p>Subo kaayo nga palandongon nga daghang mga Kristohanon nga kaniadto madasigon sa pagpangalagad sa Ginoo, apan karon nawala na tungod kay na-focus na sila sa mga butang sa kalibutan — mga butang nga biyaan ra nato kung kuhaon na ta sa Ginoo.</p>
+<figure><figcaption class="scripture-title">Luke 12:15–21 (KJV)</figcaption><blockquote><p>15 And he said unto them, Take heed, and beware of covetousness: for a man's life consisteth not in the abundance of the things which he possesseth.</p><p>16 And he spake a parable unto them, saying, The ground of a certain rich man brought forth plentifully:</p><p>17 And he thought within himself, saying, What shall I do, because I have no room where to bestow my fruits?</p><p>18 And he said, This will I do: I will pull down my barns, and build greater; and there will I bestow all my fruits and my goods.</p><p>19 And I will say to my soul, Soul, thou hast much goods laid up for many years; take thine ease, eat, drink, and be merry.</p><p>20 But God said unto him, Thou fool, this night thy soul shall be required of thee: then whose shall those things be, which thou hast provided?</p><p>21 So is he that layeth up treasure for himself, and is not rich toward God.</p></blockquote></figure>
+<p>The rich man prepared everything for his earthly future but neglected his relationship with God.</p>
+<p>His mistake was not that he possessed riches, but that he lived as though his riches were all that mattered.</p>
+<p>It is possible to be successful in the eyes of the world and yet be a failure in the things that matter to God.</p>
+<h3>Biblical Background</h3>
+<p>Hebrews chapter 12 describes the Christian life as a race that requires faith, patience, and endurance.</p>
+<p>After presenting the examples of faith in Hebrews chapter 11, the writer directs our attention to Jesus Christ, the author and finisher of our faith.</p>
+<p>From this passage, we can learn three principles on how we can continue serving God faithfully:</p>
+<ul class="one-liners"><li>Joy in Service</li><li>Perseverance in Hardships</li><li>Confidence in Christ's Finished Work</li></ul>
+</section>
+<section class="sermon-section" id="v2-joy" tabindex="-1" aria-labelledby="v2-joy-heading"><header class="section-heading"><h2 id="v2-joy-heading">I. JOY IN SERVICE</h2><p class="subtitle">Finding joy in fulfilling God's purpose.</p></header>
+<figure><figcaption class="scripture-title">Hebrews 12:2</figcaption><blockquote><p>...who for the joy that was set before him...</p></blockquote></figure>
+<h3>Biblical Exposition</h3>
+<p>Jesus knew the suffering, rejection, and humiliation that awaited Him at the cross. Yet, He willingly continued because He looked beyond the suffering to the joy of fulfilling the Father's will and accomplishing our redemption.</p>
+<p>His joy was not in the suffering itself but in the glorious purpose that His suffering would accomplish.</p>
+<p>Likewise, our joy in serving God should not depend upon favorable circumstances, personal convenience, or people's appreciation.</p>
+<p>Kung ang atong kalipay sa pagpangalagad sa Ginoo magdepende lamang sa kanindot sa atong kahimtang, dali ra kaayo kitang ma-discourage.</p>
+<h3>A. The Example of the Apostles</h3>
+<figure><figcaption class="scripture-title">Acts 5:17–18, 40–41 (KJV)</figcaption><blockquote><p>17 Then the high priest rose up, and all they that were with him, (which is the sect of the Sadducees,) and were filled with indignation,</p><p>18 And laid their hands on the apostles, and put them in the common prison.</p><p>40 And to him they agreed: and when they had called the apostles, and beaten them, they commanded that they should not speak in the name of Jesus, and let them go.</p><p>41 And they departed from the presence of the council, rejoicing that they were counted worthy to suffer shame for his name.</p></blockquote></figure>
+<p>Despite being imprisoned, beaten, and threatened, the apostles rejoiced because they considered it a privilege to suffer for Jesus Christ.</p>
+<p>Their circumstances were painful, but their hearts were joyful.</p>
+<figure><figcaption class="scripture-title">James 1:2–3 (KJV)</figcaption><blockquote><p>2 My brethren, count it all joy when ye fall into divers temptations;</p><p>3 Knowing this, that the trying of your faith worketh patience.</p></blockquote></figure>
+<p>We can rejoice even amid difficulties because God uses trials to strengthen our faith and develop spiritual maturity.</p>
+<h3>B. When Joy Is Lost: Unconfessed Sin</h3>
+<p>One of the things that can rob us of our joy in serving God is sin.</p>
+<figure><figcaption class="scripture-title">Psalm 38:3–4 (KJV)</figcaption><blockquote><p>3 There is no soundness in my flesh because of thine anger; neither is there any rest in my bones because of my sin.</p><p>4 For mine iniquities are gone over mine head: as an heavy burden they are too heavy for me.</p></blockquote></figure>
+<p>Sin brings guilt, spiritual unrest, and a troubled conscience.</p>
+<figure><figcaption class="scripture-title">Psalm 51:12 (KJV)</figcaption><blockquote><p>Restore unto me the joy of thy salvation; and uphold me with thy free spirit.</p></blockquote></figure>
+<p>Notice that David asked God to restore the joy of his salvation, not his salvation.</p>
+<p>Sin can rob believers of their joy and hinder their fellowship with God without undoing Christ's saving work.</p>
+<figure><figcaption class="scripture-title">Isaiah 59:2 (KJV)</figcaption><blockquote><p>But your iniquities have separated between you and your God, and your sins have hid his face from you, that he will not hear.</p></blockquote></figure>
+<p>However, God graciously provides forgiveness and cleansing when we confess our sins.</p>
+<figure><figcaption class="scripture-title">1 John 1:9 (KJV)</figcaption><blockquote><p>If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness.</p></blockquote></figure>
+<p>Instead of running away from God because of our failures, we should return to Him in repentance.</p>
+<h3>Illustration</h3>
+<p>A loving parent willingly makes sacrifices for their children despite exhaustion and difficulties.</p>
+<p>Why? Because the joy of seeing their children grow gives meaning to their sacrifices.</p>
+<p>Likewise, our love for Christ gives meaning to the sacrifices we make in serving Him.</p>
+<h3>Practical Applications</h3>
+<ul class="one-liners"><li>Serve God out of love and gratitude, not merely out of obligation.</li><li>Find your joy in Christ rather than in people's recognition or favorable circumstances.</li><li>Examine your heart regularly and confess your sins before God.</li></ul>
+<h3>One-Liners</h3>
+<ul class="one-liners"><li>Joy in service comes from knowing whom we serve.</li><li>When our purpose is greater than our pain, we can serve with joy.</li><li>Sin can rob us of our joy, but God's grace calls us back to fellowship.</li></ul>
+<p class="transition">Transition: Joy gives us a reason to serve, but perseverance enables us to continue when serving God becomes difficult.</p>
+</section>
+<section class="sermon-section" id="v2-perseverance" tabindex="-1" aria-labelledby="v2-perseverance-heading"><header class="section-heading"><h2 id="v2-perseverance-heading">II. PERSEVERANCE IN HARDSHIPS</h2><p class="subtitle">Remaining faithful even when the journey becomes difficult.</p></header>
+<figure><figcaption class="scripture-title">Hebrews 12:2</figcaption><blockquote><p>...endured the cross, despising the shame...</p></blockquote></figure>
+<h3>Biblical Exposition</h3>
+<p>The Greek word for endured comes from hypomenō, which means to remain steadfast under difficulties without giving up.</p>
+<p>Jesus endured the suffering and shame of the cross because He was committed to fulfilling the Father's will.</p>
+<p>He did not allow the suffering before Him to turn Him away from the purpose for which He came.</p>
+<h3>A. The Example of Jesus Christ</h3>
+<figure><figcaption class="scripture-title">Matthew 26:38–40 (KJV)</figcaption></figure>
+<p>Despite the agony that awaited Him, Jesus willingly submitted Himself to the Father's will.</p>
+<p>He endured the cross and bore the judgment for our sins so that sinners like us might be saved.</p>
+<p>Likewise, although we may ask God to remove our difficulties, we must also learn to submit ourselves to His sovereign will.</p>
+<h3>B. The Example of the Apostle Paul</h3>
+<figure><figcaption class="scripture-title">2 Corinthians 11:23–28 (KJV)</figcaption></figure>
+<p>Paul experienced tremendous hardships, yet he continued serving God.</p>
+<p>His suffering did not mean that God had abandoned him. Many of his hardships came precisely because he was faithfully fulfilling God's calling.</p>
+<figure><figcaption class="scripture-title">John 16:33 (KJV)</figcaption><blockquote><p>These things I have spoken unto you, that in me ye might have peace. In the world ye shall have tribulation: but be of good cheer; I have overcome the world.</p></blockquote></figure>
+<p>Jesus never promised a life without difficulties. He promised that we could find peace in Him despite those difficulties.</p>
+<figure><figcaption class="scripture-title">1 Peter 4:12–14 (KJV)</figcaption></figure>
+<p>We should not be surprised when difficulties come because suffering is part of the Christian journey.</p>
+<p>The presence of hardships does not necessarily mean the absence of God's love.</p>
+<h3>C. Enduring the Chastisement of God</h3>
+<p>There are also times when God uses difficulties to correct and discipline His children.</p>
+<figure><figcaption class="scripture-title">Hebrews 12:6–11 (KJV)</figcaption></figure>
+<p>When we sin, we must humbly accept God's chastisement.</p>
+<p>God disciplines His children not because He hates them, but because He loves them.</p>
+<p>His purpose is not merely to make our lives comfortable but to develop holiness and righteousness in us.</p>
+<p>Although not every hardship is a consequence of personal sin, we must remain willing to receive God's correction.</p>
+<p>Usahay, ang atong gusto mao nga kuhaon sa Ginoo ang atong problema. Apan adunay mga panahon nga gamiton sa Ginoo ang problema aron usbon ang atong kinabuhi.</p>
+<h3>Illustration</h3>
+<p>A loving father corrects his child because he is more concerned about the child's future character than temporary comfort.</p>
+<p>Likewise, God's discipline demonstrates His fatherly love and His concern for our spiritual growth.</p>
+<h3>Practical Applications</h3>
+<ul class="one-liners"><li>Continue serving God even when circumstances become difficult.</li><li>Trust God's sovereignty even when you do not understand His ways.</li><li>Humbly accept God's correction and respond with repentance and obedience.</li></ul>
+<h3>One-Liners</h3>
+<ul class="one-liners"><li>The presence of suffering does not mean the absence of God.</li><li>God's correction is an expression of His love, not His rejection.</li><li>Faithfulness is proven not only in comfortable seasons but also in difficult ones.</li></ul>
+<p class="transition">Transition: Joy gives us a reason to serve, and perseverance enables us to continue. But our ultimate confidence rests not in our ability to endure, but in what Jesus Christ has already accomplished.</p>
+</section>
+<section class="sermon-section" id="v2-confidence" tabindex="-1" aria-labelledby="v2-confidence-heading"><header class="section-heading"><h2 id="v2-confidence-heading">III. CONFIDENCE IN CHRIST'S FINISHED WORK</h2><p class="subtitle">Resting confidently in what Christ has accomplished for us.</p></header>
+<figure><figcaption class="scripture-title">Hebrews 12:2</figcaption><blockquote><p>...and is set down at the right hand of the throne of God.</p></blockquote></figure>
+<h3>Biblical Exposition</h3>
+<p>The final portion of Hebrews 12:2 presents Jesus Christ seated at the right hand of the throne of God.</p>
+<p>His suffering is over. His sacrifice for sin is complete. He is now exalted and reigning in glory.</p>
+<p>His position signifies the completion of His redemptive work and His supreme authority.</p>
+<p>As believers, our confidence does not rest upon how much we have accomplished for God, but upon what Jesus Christ has accomplished for us.</p>
+<p>This is why we can continue serving God despite our weaknesses, hardships, and uncertainties.</p>
+<h3>A. Our Redemption Has Been Accomplished</h3>
+<figure><figcaption class="scripture-title">Revelation 5:9–13 (KJV)</figcaption><blockquote><p>9 And they sung a new song, saying, Thou art worthy to take the book, and to open the seals thereof: for thou wast slain, and hast redeemed us to God by thy blood out of every kindred, and tongue, and people, and nation;</p><p>10 And hast made us unto our God kings and priests: and we shall reign on the earth.</p><p>11 And I beheld, and I heard the voice of many angels round about the throne and the beasts and the elders: and the number of them was ten thousand times ten thousand, and thousands of thousands;</p><p>12 Saying with a loud voice, Worthy is the Lamb that was slain to receive power, and riches, and wisdom, and strength, and honour, and glory, and blessing.</p><p>13 And every creature which is in heaven, and on the earth, and under the earth, and such as are in the sea, and all that are in them, heard I saying, Blessing, and honour, and glory, and power, be unto him that sitteth upon the throne, and unto the Lamb for ever and ever.</p></blockquote></figure>
+<p>The same Jesus who was rejected, humiliated, and crucified is now glorified and worshipped in heaven.</p>
+<p>Notice the reason why He is declared worthy:</p>
+<p class="reflection"><strong>...for thou wast slain, and hast redeemed us to God by thy blood...</strong></p>
+<p>Our redemption was accomplished not through our good works, sacrifices, or religious achievements, but through the precious blood of Jesus Christ.</p>
+<p>Therefore, we do not serve God to earn salvation. We serve Him out of gratitude because He has already redeemed us.</p>
+<h3>B. Our Eternal Future Is Secure</h3>
+<figure><figcaption class="scripture-title">Romans 8:18 (KJV)</figcaption><blockquote><p>For I reckon that the sufferings of this present time are not worthy to be compared with the glory which shall be revealed in us.</p></blockquote></figure>
+<p>Paul acknowledges the reality of suffering, but he also reminds us that present suffering cannot compare with the eternal glory that awaits us in Christ.</p>
+<p>We may experience sickness, disappointments, financial difficulties, and the loss of loved ones.</p>
+<p>We may not understand everything that God allows in our lives, but we can rest confidently in what Christ has accomplished.</p>
+<p>Ang atong kahimtang karon mahimong dili sigurado, apan ang atong eternidad sigurado diha kang Cristo.</p>
+<p>Our assurance is not that every earthly problem will be resolved according to our desires. Rather, it is that our salvation and eternal future are secured in Christ.</p>
+<h3>Illustration</h3>
+<p>When a debt has been fully paid, the debtor no longer needs to make additional payments to settle that same obligation.</p>
+<p>Likewise, Jesus Christ has fully paid the penalty for the sins of His people through His sacrifice on the cross.</p>
+<p>We do not perform good works to complete what Christ has already accomplished. Instead, our obedience and faithful service are expressions of gratitude for His saving grace.</p>
+<h3>Practical Applications</h3>
+<ul class="one-liners"><li>Depend upon Christ's finished work rather than your personal achievements.</li><li>Serve God out of gratitude for salvation, not out of an attempt to earn it.</li><li>Face present hardships with confidence in God's promises and your eternal hope in Christ.</li></ul>
+<h3>One-Liners</h3>
+<ul class="one-liners"><li>Our confidence rests not in what we do for Christ, but in what Christ has done for us.</li><li>We serve faithfully not to earn salvation, but because Christ has accomplished our redemption.</li><li>Life may be uncertain, but our eternal future is secure in Christ.</li></ul>
+</section>
+<section class="sermon-section" id="v2-conclusion" tabindex="-1" aria-labelledby="v2-conclusion-heading"><header class="section-heading"><h2 id="v2-conclusion-heading">CONCLUSION</h2></header>
+<p>Hebrews 12:2 presents three essential principles that serve as our blueprint for spiritual success.</p>
+<table><thead><tr><th scope="col">Blueprint</th><th scope="col">Biblical Basis</th><th scope="col">Our Response</th></tr></thead><tbody><tr><th scope="row">Joy in Service</th><td>Who for the joy that was set before him</td><td>Serve God joyfully.</td></tr><tr><th scope="row">Perseverance in Hardships</th><td>Endured the cross, despising the shame</td><td>Remain faithful despite difficulties.</td></tr><tr><th scope="row">Confidence in Christ's Finished Work</th><td>Is set down at the right hand of the throne of God</td><td>Rest confidently in what Christ has accomplished.</td></tr></tbody></table>
+<p>However, the foundation of these three principles is found in the opening words of our passage:</p>
+<p class="reflection"><strong>Looking unto Jesus the author and finisher of our faith...</strong></p>
+<ul class="one-liners"><li>Our joy is found in Christ.</li><li>Our perseverance is sustained by Christ.</li><li>Our confidence is secured through Christ.</li></ul>
+<p>Mga igsoon, there is nothing wrong with pursuing a better life for ourselves and our families. But let us never pursue earthly success at the expense of our spiritual lives.</p>
+<p>Let us not become so busy preparing for our earthly future that we neglect the One who holds our eternal future.</p>
+<p>Christ has already accomplished what we could never accomplish for ourselves.</p>
+<p>Our responsibility, therefore, is to serve Him joyfully, remain faithful through hardships, and rest confidently in His finished work.</p>
+<p>True spiritual success is not about what we accomplish for ourselves, but about faithfully living for the One who has redeemed us by His grace.</p>
+</section>
+<section class="sermon-section" id="v2-closing" tabindex="-1" aria-labelledby="v2-closing-heading"><header class="section-heading"><h2 id="v2-closing-heading">CLOSING QUESTION</h2></header>
+<p class="reflection"><strong>Knowing what Jesus Christ has already accomplished for you, are you living a life that reflects your gratitude, faithfulness, and confidence in Him?</strong></p>
+</section>
+</article>
+</main>
+<script>
+  const root = document.documentElement;
+  const toolbar = document.querySelector('.toolbar');
+  const jump = document.querySelector('#jump');
+  const smaller = document.querySelector('#smaller');
+  const larger = document.querySelector('#larger');
+  const theme = document.querySelector('#theme');
+  const darkPreference = matchMedia('(prefers-color-scheme: dark)');
+
+  function preference(key, value) {
+    try {
+      if (value === undefined) return localStorage.getItem('sermon-' + key);
+      localStorage.setItem('sermon-' + key, value);
+    } catch {
+      // Some browsers restrict storage for local files.
+    }
+  }
+
+  let size = Math.min(8, Math.max(0, Number(preference('size') ?? 2) || 0));
+  const savedTheme = preference('theme');
+  if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
+
+  function syncSize() {
+    root.style.setProperty('--script-size', (1 + size * .125) + 'rem');
+    smaller.disabled = size === 0;
+    larger.disabled = size === 8;
+  }
+
+  function changeSize(step) {
+    size += step;
+    preference('size', size);
+    syncSize();
+  }
+
+  function syncTheme() {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : darkPreference.matches;
+    theme.setAttribute('aria-pressed', String(dark));
+  }
+
+  function syncRoute(moveFocus = false) {
+    const hash = location.hash.slice(1);
+    jump.value = hash.startsWith('v2-') ? hash.slice(3) : '';
+    const target = document.getElementById(hash);
+    if (!target) return;
+    target.scrollIntoView();
+    if (moveFocus) target.focus({ preventScroll: true });
+  }
+
+  smaller.addEventListener('click', () => changeSize(-1));
+  larger.addEventListener('click', () => changeSize(1));
+  theme.addEventListener('click', () => {
+    root.dataset.theme = theme.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+    preference('theme', root.dataset.theme);
+    syncTheme();
+  });
+  darkPreference.addEventListener('change', syncTheme);
+  jump.addEventListener('change', () => {
+    if (!jump.value) return;
+    const target = 'v2-' + jump.value;
+    if (location.hash === '#' + target) syncRoute(true);
+    else location.hash = target;
+  });
+  addEventListener('hashchange', () => syncRoute(true));
+
+  document.querySelector('.controls').hidden = false;
+  document.querySelector('.jump').hidden = false;
+  const measureToolbar = () => root.style.setProperty('--toolbar-height', toolbar.offsetHeight + 'px');
+  new ResizeObserver(measureToolbar).observe(toolbar);
+  measureToolbar();
+  syncTheme();
+  syncSize();
+  syncRoute();
+</script>
+</body>
+</html>

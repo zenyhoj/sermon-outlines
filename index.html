@@ -3,10 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="0; url=sermon.html">
-<title>When God Asks Us to Let Go</title>
+<meta name="color-scheme" content="light dark">
+<title>Sermon Outlines</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #faf7f0;
+    --panel: #f1e9dd;
+    --ink: #28231e;
+    --muted: #5f554a;
+    --accent: #793e2c;
+    --line: #d8cbbb;
+    --script-size: 1.25rem;
+    --toolbar-height: 8rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+      --paper: #201b18;
+      --panel: #302721;
+      --ink: #f5e9dc;
+      --muted: #d1bfb0;
+      --accent: #f3b79c;
+      --line: #5c4a3e;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #201b18;
+    --panel: #302721;
+    --ink: #f5e9dc;
+    --muted: #d1bfb0;
+    --accent: #f3b79c;
+    --line: #5c4a3e;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: calc(var(--toolbar-height) + 1rem); }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; }
+  [hidden] { display: none !important; }
+  a { color: var(--accent); text-underline-offset: .18em; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .skip { position: absolute; z-index: 3; top: .5rem; left: 1rem; background: var(--paper); padding: .75rem; transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+  .toolbar { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .toolbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    max-width: 61rem;
+    padding: .55rem clamp(.75rem, 3vw, 1.5rem);
+    margin: auto;
+  }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+  button, select, .pdf-download {
+    min-height: 44px;
+    border-radius: .4rem;
+    padding: .42rem .65rem;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: var(--paper);
+    font: 600 .875rem/1.25 system-ui, sans-serif;
+  }
+  .pdf-download { display: inline-flex; align-items: center; text-decoration: none; }
+  button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--panel); }
+  button, select { cursor: pointer; }
+  button { min-width: 44px; }
+  button:disabled { opacity: .55; cursor: default; }
+  .jump { flex: 1 1 12rem; min-width: 0; }
+  .jump select { width: 100%; }
+  main { max-width: 51rem; margin: auto; padding: 0 clamp(1rem, 4vw, 2.25rem) 6rem; }
+  article { font: var(--script-size)/1.58 Georgia, serif; overflow-wrap: anywhere; }
+  .hero { padding: clamp(2rem, 6vw, 4.5rem) 0 1.8rem; border-bottom: 1px solid var(--line); }
+  .reference, .scripture-title { color: var(--accent); font: 700 .85em/1.4 system-ui, sans-serif; }
+  h1, h2, h3, h4, p, blockquote, figure { margin: 0; }
+  h1 { font-size: clamp(2rem, 5vw + .5rem, 4rem); line-height: 1.04; letter-spacing: -.035em; margin: .4em 0 .18em; }
+  h2 { font-size: 1.65em; line-height: 1.14; letter-spacing: -.025em; }
+  h3 { color: var(--accent); font: 700 1.03em/1.3 system-ui, sans-serif; margin: 1.8em 0 .55em; }
+  h4 { font-size: 1em; margin: 1em 0 .4em; }
+  .subtitle { color: var(--muted); font-size: 1.1em; line-height: 1.32; margin-top: .4em; }
+  .metadata { margin-top: 1.25em; font-size: .94em; }
+  .metadata p + p { margin-top: .5em; }
+  .outline { margin-top: 1.35em; }
+  .outline p { font: 700 .8em/1.3 system-ui, sans-serif; }
+  .outline ul { display: flex; flex-wrap: wrap; gap: .35rem .85rem; list-style: none; padding: 0; margin: .4rem 0 0; }
+  .outline a { display: inline-flex; align-items: center; min-height: 44px; font: 650 .8em/1.3 system-ui, sans-serif; }
+  .timing { margin-top: 1.1em; border: 1px solid var(--line); border-radius: .45rem; padding: .45em .85em; }
+  .timing summary { color: var(--accent); cursor: pointer; padding: .45em 0; }
+  .timing dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3em .65em; margin: .5em 0; }
+  .timing dd { margin: 0; text-align: end; }
+  .timing p { color: var(--muted); font-size: .9em; margin-bottom: .45em; }
+  .sermon-section { padding-top: clamp(1.8rem, 5vw, 3.25rem); }
+  .sermon-section + .sermon-section { margin-top: 2.4em; border-top: 1px solid var(--line); }
+  .section-heading { margin-bottom: .95em; }
+  .sermon-section:focus-visible { outline: none; }
+  .sermon-section:focus-visible .section-heading h2 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .15em; }
+  .sermon-section > p + p { margin-top: .7em; }
+  figure, .one-liners, .transition, table { margin: 1em 0; }
+  figure, .transition, .reflection { padding: .75em .9em; background: var(--panel); border-inline-start: 3px solid var(--accent); }
+  figure blockquote { margin-top: .35em; }
+  blockquote p + p { margin-top: .5em; }
+  .one-liners { padding-inline-start: 1.35em; }
+  .one-liners li + li { margin-top: .35em; }
+  .transition { color: var(--muted); }
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .9em; }
+  th, td { padding: .55em .6em; border: 1px solid var(--line); vertical-align: top; text-align: start; }
+  thead, tbody th { background: var(--panel); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 42rem) {
+    .toolbar-inner { justify-content: space-between; column-gap: .4rem; }
+    .jump { flex-basis: 100%; }
+  }
+  @media (max-width: 22rem) {
+    .timing dl { grid-template-columns: 1fr; }
+    .timing dd { text-align: start; color: var(--muted); }
+  }
+  @media print {
+    :root, :root[data-theme], :root:not([data-theme]) {
+      color-scheme: light;
+      --paper: #fff;
+      --panel: #f1e9dd;
+      --ink: #28231e;
+      --muted: #5f554a;
+      --accent: #793e2c;
+      --line: #d8cbbb;
+    }
+    .toolbar, .outline, .skip { display: none !important; }
+    main { max-width: none; padding: 0; }
+    @page { size: letter; margin: .6in; @bottom-center { content: counter(page); font: 9pt system-ui, sans-serif; } }
+    article { font-size: 12pt; line-height: 1.45; }
+    .hero { padding: 0 0 1rem; }
+    .sermon-section { padding-top: 1.25rem; }
+    .sermon-section + .sermon-section { margin-top: 1.25rem; }
+    h1, h2, h3, h4 { break-after: avoid; }
+    details, figure, table, .section-heading, .reflection, #v2-closing { break-inside: avoid; }
+  }
+</style>
 </head>
-<body>
-<p><a href="sermon.html">Read When God Asks Us to Let Go</a></p>
-</body>
-</html>
+<body><main><header class="hero"><h1>Sermon Outlines</h1></header>
+<section class="sermon-section"><p class="reference">Hebrews 12:2 (KJV)</p><h2><a href="blueprint-for-spiritual-success.html">Blueprint for Spiritual Success</a></h2><p class="subtitle">Following the Example of Christ in Faithful Christian Service</p><p><a class="pdf-download" href="blueprint-for-spiritual-success.pdf" download>Download PDF</a></p></section>
+<section class="sermon-section"><p class="reference">Genesis 22:1–3 (KJV)</p><h2><a href="sermon.html">When God Asks Us to Let Go</a></h2><p class="subtitle">Trusting God in Times of Testing</p><p><a class="pdf-download" href="when-god-asks-us-to-let-go.pdf" download>Download PDF</a></p></section></main></body></html>
