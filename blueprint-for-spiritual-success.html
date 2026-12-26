@@ -166,6 +166,7 @@
 <main id="sermon" tabindex="-1">
 
 <article id="v2" aria-labelledby="v2-title"><header class="hero">
+<div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1em"><a href="index.html" style="font:600 .84rem system-ui">All sermons</a> <span id="offline-status" role="status" style="font:600 .84rem system-ui;color:var(--muted)"></span></div>
 <p class="reference">Hebrews 12:2 (KJV)</p><h1 id="v2-title">Blueprint for Spiritual Success</h1><p class="subtitle">Following the Example of Christ in Faithful Christian Service</p>
 <figure><blockquote>Looking unto Jesus the author and finisher of our faith; who for the joy that was set before him endured the cross, despising the shame, and is set down at the right hand of the throne of God.</blockquote></figure><div class="metadata"><p><strong>Central Truth:</strong> Spiritual success is not achieved through our own strength but through joyful service, faithful perseverance, and unwavering confidence in the finished work of Jesus Christ.</p><p>Suggested Preaching Duration: 30–40 minutes, including Scripture readings.</p></div>
 <nav class="outline" aria-label="Sermon outline"><p>Sermon outline</p><ul><li><a href="#v2-intro">Introduction</a></li><li><a href="#v2-joy">I. Joy in Service</a></li><li><a href="#v2-perseverance">II. Perseverance in Hardships</a></li><li><a href="#v2-confidence">III. Confidence in Christ's Finished Work</a></li><li><a href="#v2-conclusion">Conclusion</a></li><li><a href="#v2-closing">Closing Question</a></li></ul></nav></header>
@@ -377,6 +378,26 @@
   syncTheme();
   syncSize();
   syncRoute();
+</script>
+<script>
+(async () => {
+  const status = document.getElementById('offline-status');
+  if (location.protocol === 'file:') return;
+  status.textContent = 'Saving for offline use…';
+  try {
+    const registration = await navigator.serviceWorker.register('./sw.js');
+    const worker = registration.installing;
+    if (worker && !registration.active) worker.addEventListener('statechange', () => {
+      if (worker.state === 'redundant') status.textContent = 'Offline save failed. Reload while online.';
+    });
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) await new Promise(resolve =>
+      navigator.serviceWorker.addEventListener('controllerchange', resolve, {once:true}));
+    status.textContent = 'Ready offline';
+  } catch {
+    status.textContent = 'Offline saving unavailable in this browser.';
+  }
+})();
 </script>
 </body>
 </html>
