@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The Life of Shammah | 2 Samuel 23:11–12</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #faf7f0;
+    --panel: #f1e9dd;
+    --ink: #28231e;
+    --muted: #5f554a;
+    --accent: #793e2c;
+    --line: #d8cbbb;
+    --script-size: 1.25rem;
+
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+      --paper: #201b18;
+      --panel: #302721;
+      --ink: #f5e9dc;
+      --muted: #d1bfb0;
+      --accent: #f3b79c;
+      --line: #5c4a3e;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #201b18;
+    --panel: #302721;
+    --ink: #f5e9dc;
+    --muted: #d1bfb0;
+    --accent: #f3b79c;
+    --line: #5c4a3e;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; }
+  [hidden] { display: none !important; }
+  a { color: var(--accent); text-underline-offset: .18em; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .skip { position: absolute; z-index: 3; top: .5rem; left: 1rem; background: var(--paper); padding: .75rem; transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+  .toolbar { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .toolbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    max-width: 61rem;
+    padding: .55rem clamp(.75rem, 3vw, 1.5rem);
+    margin: auto;
+  }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+  button, select, .pdf-download {
+    min-height: 44px;
+    border-radius: .4rem;
+    padding: .42rem .65rem;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: var(--paper);
+    font: 600 .875rem/1.25 system-ui, sans-serif;
+  }
+  .pdf-download { display: inline-flex; align-items: center; text-decoration: none; }
+  button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--panel); }
+  button, select { cursor: pointer; }
+  button { min-width: 44px; }
+  button:disabled { opacity: .55; cursor: default; }
+  .jump { flex: 1 1 12rem; min-width: 0; }
+  .jump select { width: 100%; }
+  main { max-width: 51rem; margin: auto; padding: 0 clamp(1rem, 4vw, 2.25rem) 6rem; }
+  article { font: var(--script-size)/1.58 Georgia, serif; overflow-wrap: anywhere; }
+  .hero { padding: clamp(2rem, 6vw, 4.5rem) 0 1.8rem; border-bottom: 1px solid var(--line); }
+  .reference, .scripture-title { color: var(--accent); font: 700 .85em/1.4 system-ui, sans-serif; }
+  h1, h2, h3, h4, p, blockquote, figure { margin: 0; }
+  h1 { font-size: clamp(2rem, 5vw + .5rem, 4rem); line-height: 1.04; letter-spacing: -.035em; margin: .4em 0 .18em; }
+  h2 { font-size: 1.65em; line-height: 1.14; letter-spacing: -.025em; }
+  h3 { color: var(--accent); font: 700 1.03em/1.3 system-ui, sans-serif; margin: 1.8em 0 .55em; }
+  h4 { font-size: 1em; margin: 1em 0 .4em; }
+  .subtitle { color: var(--muted); font-size: 1.1em; line-height: 1.32; margin-top: .4em; }
+  .metadata { margin-top: 1.25em; font-size: .94em; }
+  .metadata p + p { margin-top: .5em; }
+  .outline { margin-top: 1.35em; }
+  .outline p { font: 700 .8em/1.3 system-ui, sans-serif; }
+  .outline ul { display: flex; flex-wrap: wrap; gap: .35rem .85rem; list-style: none; padding: 0; margin: .4rem 0 0; }
+  .outline a { display: inline-flex; align-items: center; min-height: 44px; font: 650 .8em/1.3 system-ui, sans-serif; }
+  .timing { margin-top: 1.1em; border: 1px solid var(--line); border-radius: .45rem; padding: .45em .85em; }
+  .timing summary { color: var(--accent); cursor: pointer; padding: .45em 0; }
+  .timing dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3em .65em; margin: .5em 0; }
+  .timing dd { margin: 0; text-align: end; }
+  .timing p { color: var(--muted); font-size: .9em; margin-bottom: .45em; }
+  .sermon-section { padding-top: clamp(1.8rem, 5vw, 3.25rem); }
+  .sermon-section + .sermon-section { margin-top: 2.4em; border-top: 1px solid var(--line); }
+  .section-heading { margin-bottom: .95em; }
+  .sermon-section:focus-visible { outline: none; }
+  .sermon-section:focus-visible .section-heading h2 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .15em; }
+  .sermon-section > p + p { margin-top: .7em; }
+  figure, .one-liners, .transition, table { margin: 1em 0; }
+  figure, .transition, .reflection { padding: .75em .9em; background: var(--panel); border-inline-start: 3px solid var(--accent); }
+  figure blockquote { margin-top: .35em; }
+  blockquote p + p { margin-top: .5em; }
+  .one-liners { padding-inline-start: 1.35em; }
+  .one-liners li + li { margin-top: .35em; }
+  .transition { color: var(--muted); }
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .9em; }
+  th, td { padding: .55em .6em; border: 1px solid var(--line); vertical-align: top; text-align: start; }
+  thead, tbody th { background: var(--panel); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 42rem) {
+    .toolbar-inner { justify-content: space-between; column-gap: .4rem; }
+    .jump { flex-basis: 100%; }
+  }
+  @media (max-width: 22rem) {
+    .timing dl { grid-template-columns: 1fr; }
+    .timing dd { text-align: start; color: var(--muted); }
+  }
+  @media print {
+    :root, :root[data-theme], :root:not([data-theme]) {
+      color-scheme: light;
+      --paper: #fff;
+      --panel: #f1e9dd;
+      --ink: #28231e;
+      --muted: #5f554a;
+      --accent: #793e2c;
+      --line: #d8cbbb;
+    }
+    .toolbar, .outline, .skip { display: none !important; }
+    main { max-width: none; padding: 0; }
+    @page { size: letter; margin: .6in; @bottom-center { content: counter(page); font: 9pt system-ui, sans-serif; } }
+    article { font-size: 12pt; line-height: 1.45; }
+    .hero { padding: 0 0 1rem; }
+    .sermon-section { padding-top: 1.25rem; }
+    .sermon-section + .sermon-section { margin-top: 1.25rem; }
+    h1, h2, h3, h4 { break-after: avoid; }
+    details, figure, table, .section-heading, .reflection, #v2-closing { break-inside: avoid; }
+  }
+@media screen{.toolbar{position:sticky;top:0;z-index:5}section,main{scroll-margin-top:8.5rem}}blockquote{background:var(--panel);border-left:3px solid var(--accent);padding:.75em 1em;margin:.55em 0 1em}h3{margin:1.55em 0 .65em;color:var(--accent)}p.reference{margin-top:1.3em}table{table-layout:fixed;width:100%;font-size:.9em}th,td{overflow-wrap:anywhere}li{margin:.7em 0}strong,a{color:var(--accent)}.hero p{margin-top:.85em}#s10{font-size:1.12em} @media print{.home{display:none}}</style>
+</head>
+<body>
+<a class="skip" href="#sermon">Skip to sermon</a>
+<header class="toolbar">
+  <div class="toolbar-inner">
+    <div class="controls" hidden>
+      <button type="button" id="smaller" aria-label="Decrease sermon text size">A−</button>
+      <button type="button" id="larger" aria-label="Increase sermon text size">A+</button>
+      <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">Dark</button>
+    </div>
+    <label class="jump" hidden>
+      <span class="sr-only">Jump to a sermon section</span>
+      <select id="jump">
+        <option value="">Jump to section…</option>
+<option value="s1">Main Scripture</option><option value="s2">Introduction</option><option value="s3">I. He Stood</option><option value="s4">II. He Defended</option><option value="s5">III. He Fought</option><option value="s6">IV. God Wrought a Great Victory</option><option value="s7">Conclusion</option><option value="s8">Looking Beyond Shammah to Christ</option><option value="s9">Final Challenge</option><option value="s10">Closing Reflection</option></select></label></div></header>
+<main id="sermon"><article><header class="hero"><a class="home" href="index.html">← Sermon Outlines</a><p class="reference">2 Samuel 23:11–12 · KJV · 45 minutes</p><h1>The Life of Shammah</h1><p class="subtitle">The Faithfulness of a Man Who Refused to Abandon His Ground</p>
+<p><strong>Theme</strong> · Faithfulness, courage, perseverance, and dependence upon God</p>
+<p><strong>Central Truth</strong> · God accomplishes His sovereign purposes through the faithfulness of His servants, even when they are left standing alone.</p></header>
+<section class="sermon-section" id="s1"><h2>Main Scripture</h2>
+<p class="reference">2 Samuel 23:11–12 (KJV)</p>
+<blockquote>11 And after him was Shammah the son of Agee the Hararite. And the Philistines were gathered together into a troop, where was a piece of ground full of lentiles: and the people fled from the Philistines.</blockquote>
+<blockquote>12 But he stood in the midst of the ground, and defended it, and slew the Philistines: and the LORD wrought a great victory.</blockquote>
+</section><section class="sermon-section" id="s2"><h2>Introduction</h2>
+<p>When we talk about great men in the Bible, we often remember Abraham, Moses, Joshua, David, Daniel, and the Apostle Paul.</p>
+<p>We know their stories, their accomplishments, their struggles, and how God used them throughout their lives.</p>
+<p>But there are men in the Bible whose lives are mentioned only briefly, yet their testimonies contain profound spiritual lessons.</p>
+<p>One of these men was <strong>Shammah, the son of Agee the Hararite.</strong></p>
+<p>Very little is recorded about his personal life.</p>
+<p>We know almost nothing about his childhood, upbringing, family circumstances, or how he became a warrior.</p>
+<p>Scripture does not provide us with a lengthy account of his accomplishments.</p>
+<p>Yet in just two verses, God preserved a remarkable event in his life that demonstrates his courage, commitment, and determination.</p>
+<h3>A. Who Was Shammah?</h3>
+<p>Shammah was one of King David’s mighty men.</p>
+<p>These were courageous warriors who stood alongside David and whom God used in establishing and protecting his kingdom.</p>
+<p class="reference">1 Chronicles 11:10</p>
+<blockquote>These also are the chief of the mighty men whom David had, who strengthened themselves with him in his kingdom, and with all Israel, to make him king, according to the word of the LORD concerning Israel.</blockquote>
+<p>Among David’s mighty men, three warriors were particularly distinguished because of their extraordinary accomplishments.</p>
+<table><thead><tr><th>Mighty Man</th><th>Accomplishment</th></tr></thead><tbody>
+<tr><td>Adino — 2 Samuel 23:8</td><td>Slew eight hundred enemies at one time.</td></tr>
+<tr><td>Eleazar — 2 Samuel 23:9–10</td><td>Fought until his hand became weary and clung to his sword.</td></tr>
+<tr><td>Shammah — 2 Samuel 23:11–12</td><td>Defended a field of lentils when the people fled.</td></tr></tbody></table>
+<p>What makes the story of Shammah particularly interesting is the circumstances surrounding his accomplishment.</p>
+<p>He was facing a powerful enemy.</p>
+<p>He was surrounded by retreating people.</p>
+<p>And what he chose to defend was an ordinary piece of agricultural land.</p>
+<h3>B. Who Were His Enemies?</h3>
+<p>The Philistines were among Israel’s most persistent enemies.</p>
+<p>They were the same people whom Samson fought, the same nation to which Goliath belonged, and the same enemies who repeatedly threatened Israel during the reigns of Saul and David.</p>
+<p>They frequently invaded Israel’s territories and sometimes attacked their agricultural resources.</p>
+<p class="reference">1 Samuel 23:1</p>
+<blockquote>Then they told David, saying, Behold, the Philistines fight against Keilah, and they rob the threshingfloors.</blockquote>
+<p>On this particular occasion, the Philistines gathered together near a field full of lentils.</p>
+<p>Their presence was sufficiently threatening that the people of Israel fled.</p>
+<h3>C. What Was He Defending?</h3>
+<p>The Bible describes it as,</p>
+<blockquote>“…a piece of ground full of lentiles…”</blockquote>
+<p>Lentils were a common source of food during biblical times, similar to beans or <em>monggos</em>.</p>
+<p>They were among the provisions brought to David and his people when they were hungry, weary, and fleeing from Absalom (2 Samuel 17:28–29).</p>
+<p>In an agricultural society, a cultivated field could represent months of labor, food for families, and the livelihood of a community.</p>
+<p>Imagine a Filipino farmer who spends several months preparing his rice field, planting, removing weeds, and caring for his crops.</p>
+<p>Then, after months of hard work, armed men arrive to take away everything he has cultivated.</p>
+<p>To someone passing by, it may simply be a rice field.</p>
+<p>But to the farmer and his family, it represents provision, sacrifice, and livelihood.</p>
+<p>Although Scripture does not tell us who owned Shammah’s field or why the Philistines gathered there, we can appreciate the significance of what he defended.</p>
+<h3>D. What Made Shammah Different?</h3>
+<p>Shammah faced the same enemy that the others faced.</p>
+<p>He experienced the same dangerous circumstances.</p>
+<p>He stood on the same battlefield.</p>
+<p>Yet when the moment of crisis came, he responded differently.</p>
+<p>The people fled.</p>
+<p><strong>But Shammah stood.</strong></p>
+<p>The people abandoned the ground.</p>
+<p><strong>But Shammah defended it.</strong></p>
+<p>The people withdrew from the enemy.</p>
+<p><strong>But Shammah fought.</strong></p>
+<p>And the Bible concludes by declaring that the Lord wrought a great victory.</p>
+<p>The greatness of Shammah’s testimony was revealed through his response during a moment of crisis.</p>
+<p><strong>A person’s character is often revealed by what he chooses to do when circumstances become difficult.</strong></p>
+<p>From this remarkable event in the life of Shammah, let us consider four important truths.</p>
+</section><section class="sermon-section" id="s3"><h2>I. He Stood</h2>
+<p class="subtitle">The conviction to remain faithful when others retreat.</p>
+<blockquote>“But he stood in the midst of the ground…” — 2 Samuel 23:12</blockquote>
+<h3>A. He stood despite the decision of the majority.</h3>
+<p>Notice the contrast between the ending of verse 11 and the beginning of verse 12.</p>
+<blockquote>“…and the people fled from the Philistines.”</blockquote>
+<p>Then comes a small but significant word.</p>
+<blockquote><strong>“But…”</strong></blockquote>
+<p>This word introduces a completely different response to the same circumstances.</p>
+<p>The people saw the enemy. Shammah saw the enemy.</p>
+<p>The people faced danger. Shammah faced danger.</p>
+<p>The people had an opportunity to retreat. Shammah had that same opportunity.</p>
+<p>Yet Shammah stood.</p>
+<p>He could have followed the crowd.</p>
+<p>He could have justified his departure by pointing to the actions of others.</p>
+<p>He could have reasoned that remaining behind was no longer his responsibility.</p>
+<p>Although Scripture does not record his thoughts, his actions reveal that the decision of the majority did not determine his own decision.</p>
+<p>One of the greatest dangers in the Christian life is allowing the spiritual condition of others to determine our own spiritual condition.</p>
+<p>Sometimes, we begin to reason this way.</p>
+<ul><li>Why should I continue serving when others have stopped?</li>
+<li>Why should I remain committed when others are no longer interested?</li>
+<li>Why should I carry responsibilities when nobody else seems concerned?</li></ul>
+<p>However, our accountability is ultimately before God.</p>
+<p class="reference">Romans 14:12</p>
+<blockquote>So then every one of us shall give account of himself to God.</blockquote>
+<p>The unfaithfulness of another person will never justify our own disobedience.</p>
+<h3>B. He stood despite the danger.</h3>
+<p>Remaining in the field exposed Shammah to the possibility of injury or death.</p>
+<p>His decision involved personal risk.</p>
+<p>The Bible does not tell us that Shammah was fearless. It tells us that he stood.</p>
+<p>There is a difference between experiencing fear and allowing fear to govern our obedience.</p>
+<p>There will be circumstances in our Christian lives when obedience becomes costly.</p>
+<p>Standing for biblical truth may cost us friendships.</p>
+<p>Maintaining our integrity may cost us opportunities.</p>
+<p>Remaining faithful in the ministry may require sacrificing our time, resources, and personal comfort.</p>
+<p>Yet the Lord calls His people to steadfastness.</p>
+<p class="reference">1 Corinthians 16:13</p>
+<blockquote>Watch ye, stand fast in the faith, quit you like men, be strong.</blockquote>
+<h3>C. He stood in the midst of the ground.</h3>
+<p>The Bible specifically mentions where Shammah stood.</p>
+<p>He stood <strong>“in the midst of the ground.”</strong></p>
+<p>He positioned himself where his presence was needed.</p>
+<p>It is relatively easy to observe a problem from a distance.</p>
+<p>We can recognize that a church needs workers.</p>
+<p>We can recognize that a ministry needs support.</p>
+<p>We can recognize that certain responsibilities remain unattended.</p>
+<p>The greater question is whether we are willing to become personally involved.</p>
+<p class="reference">Ephesians 6:13</p>
+<blockquote>Wherefore take unto you the whole armour of God, that ye may be able to withstand in the evil day, and having done all, to stand.</blockquote>
+<h3>Illustration — The Lighthouse</h3>
+<p>A lighthouse remains in its appointed place regardless of the weather.</p>
+<p>During calm evenings, its light guides passing ships.</p>
+<p>During dark and stormy nights, its presence becomes even more valuable.</p>
+<p>Likewise, there are seasons when our faithfulness becomes especially important because of the difficulties surrounding us.</p>
+<h3>Practical Applications and One-Liners</h3>
+<ul><li><strong>Your commitment to God should never be determined by the commitment of others.</strong> Remain faithful even when others become discouraged.</li>
+<li><strong>The absence of others does not cancel your responsibility before God.</strong> Make yourself available where your service is needed.</li>
+<li><strong>Faithfulness is especially valuable when remaining faithful becomes difficult.</strong> Depend upon God’s strength during seasons of uncertainty.</li></ul>
+<h3>Transition</h3>
+<p>Shammah’s stand had a purpose. There was something on that ground that he considered worth protecting.</p>
+</section><section class="sermon-section" id="s4"><h2>II. He Defended</h2>
+<p class="subtitle">The responsibility to preserve what God has entrusted to us.</p>
+<blockquote>“…and defended it…” — 2 Samuel 23:12</blockquote>
+<h3>A. He recognized the value of an ordinary field.</h3>
+<p>What exactly did Shammah defend?</p>
+<p>A piece of ground full of lentils.</p>
+<p>There was no royal palace mentioned.</p>
+<p>There was no treasury filled with gold.</p>
+<p>There was no magnificent structure.</p>
+<p>It was an ordinary agricultural field.</p>
+<p>Yet Shammah was willing to risk his life defending it.</p>
+<p>Sometimes, we underestimate the importance of ordinary responsibilities because we are waiting for greater opportunities.</p>
+<p>We may desire a larger ministry while neglecting the small ministry already entrusted to us.</p>
+<p>We may desire to influence many people while neglecting the spiritual needs of our own family.</p>
+<p>We may desire greater responsibilities while failing to faithfully perform our present responsibilities.</p>
+<p class="reference">Luke 16:10</p>
+<blockquote>He that is faithful in that which is least is faithful also in much: and he that is unjust in the least is unjust also in much.</blockquote>
+<p>Faithfulness in ordinary responsibilities reveals much about our character.</p>
+<h3>B. He accepted the responsibility of protecting the ground.</h3>
+<p>A field cannot defend itself.</p>
+<p>Someone must be willing to protect it.</p>
+<p>Similarly, God has entrusted His people with precious responsibilities that require vigilance and care.</p>
+<p>The Apostle Paul understood this when he instructed Timothy.</p>
+<p class="reference">2 Timothy 1:13–14</p>
+<blockquote>Hold fast the form of sound words, which thou hast heard of me, in faith and love which is in Christ Jesus.</blockquote>
+<blockquote>That good thing which was committed unto thee keep by the Holy Ghost which dwelleth in us.</blockquote>
+<p>Timothy had received something precious. He had been entrusted with the truth of the Gospel.</p>
+<p>He was responsible for preserving it, proclaiming it, and passing it on to others.</p>
+<h3>What has God entrusted to us?</h3>
+<p><strong>1. The truth of His Word</strong></p>
+<p>We must preserve sound doctrine and faithfully proclaim the Gospel.</p>
+<p>We must never sacrifice biblical truth simply to accommodate the changing opinions of society.</p>
+<p><strong>2. The spiritual welfare of our families</strong></p>
+<p>We diligently provide food, education, clothing, and financial security for our children.</p>
+<p>But are we equally concerned about their spiritual condition?</p>
+<p>What understanding of God will our children inherit from us?</p>
+<p><strong>3. The ministry of the local church</strong></p>
+<p>God has given every believer gifts and opportunities to serve.</p>
+<p>Some preach. Some teach. Some encourage. Some give. Others serve quietly behind the scenes.</p>
+<p>Each member contributes to the spiritual health of the congregation.</p>
+<h3>C. He demonstrated the principle of stewardship.</h3>
+<p>Scripture does not identify Shammah as the owner of the field.</p>
+<p>Nevertheless, he defended it.</p>
+<p>This provides a fitting illustration of Christian stewardship.</p>
+<p class="reference">1 Corinthians 4:2</p>
+<blockquote>Moreover it is required in stewards, that a man be found faithful.</blockquote>
+<h3>Illustration — The Steward</h3>
+<p>A steward who manages another person’s property has no right to claim ownership of everything entrusted to him.</p>
+<p>His responsibility is to manage it faithfully according to the owner’s instructions.</p>
+<p>When the owner returns, the steward must give an account of how he managed the property.</p>
+<p>Likewise, our lives, abilities, resources, families, and ministries belong to God.</p>
+<p>Our responsibility is to use them faithfully for His glory.</p>
+<p>The church belongs to Christ.</p>
+<p>The ministry belongs to Christ.</p>
+<p>The abilities we possess are gifts from Christ.</p>
+<p>We are simply stewards of what He has entrusted to us.</p>
+<h3>Practical Applications and One-Liners</h3>
+<ul><li><strong>Never despise a small responsibility entrusted to you by a great God.</strong> Serve faithfully even when your work goes unnoticed.</li>
+<li><strong>What we neglect today may become what the next generation loses tomorrow.</strong> Preserve biblical truth in your home and church.</li>
+<li><strong>We are stewards, and God is the owner.</strong> Manage everything entrusted to you according to His Word.</li></ul>
+<h3>Transition</h3>
+<p>Shammah could not defend the field simply by recognizing its value. Protecting the ground required confronting the enemy.</p>
+</section><section class="sermon-section" id="s5"><h2>III. He Fought</h2>
+<p class="subtitle">The determination to confront opposition and persevere through difficulties.</p>
+<blockquote>“…and slew the Philistines…” — 2 Samuel 23:12</blockquote>
+<h3>A. His commitment was demonstrated through action.</h3>
+<p>Observe the progression of Shammah’s actions.</p>
+<table><thead><tr><th>Action</th><th>Character Demonstrated</th></tr></thead><tbody>
+<tr><td>He stood.</td><td>Conviction</td></tr>
+<tr><td>He defended.</td><td>Responsibility</td></tr>
+<tr><td>He fought.</td><td>Determination</td></tr></tbody></table>
+<p>Shammah’s commitment involved action and personal sacrifice.</p>
+<p>There are times when Christians desire the blessings of the Christian life while overlooking the struggles that accompany spiritual growth.</p>
+<p>We desire spiritual maturity, yet we struggle with spiritual discipline.</p>
+<p>We desire a strong church, yet we sometimes hesitate to sacrifice our time and resources.</p>
+<p>We desire victory over sin, yet we continue entertaining the temptations that weaken us.</p>
+<p>The Christian life involves a continuing struggle against sin and spiritual opposition.</p>
+<p class="reference">1 Timothy 6:12</p>
+<blockquote>Fight the good fight of faith, lay hold on eternal life, whereunto thou art also called, and hast professed a good profession before many witnesses.</blockquote>
+<p>Paul addressed these words to Timothy, who was already a believer and servant of God.</p>
+<p>Timothy needed to persevere in the faith he had professed.</p>
+<h3>B. We must correctly identify our enemy.</h3>
+<p>Shammah faced literal Philistine warriors.</p>
+<p>Our warfare today is spiritual.</p>
+<p class="reference">Ephesians 6:12</p>
+<blockquote>For we wrestle not against flesh and blood, but against principalities, against powers, against the rulers of the darkness of this world, against spiritual wickedness in high places.</blockquote>
+<p>One of the great tragedies within churches is that believers sometimes spend more energy fighting one another than confronting their own sin.</p>
+<p>We become passionate about defending our personal opinions while neglecting biblical truth.</p>
+<p>We become concerned about protecting our reputation while neglecting the unity of the congregation.</p>
+<p>We become determined to prove another person wrong while forgetting our responsibility to restore that person spiritually.</p>
+<h3>What battles must we fight?</h3>
+<table><thead><tr><th>Spiritual Battle</th><th>Biblical Response</th></tr></thead><tbody>
+<tr><td>Pride</td><td>Humility</td></tr>
+<tr><td>Bitterness</td><td>Forgiveness</td></tr>
+<tr><td>Discouragement</td><td>Trust in God’s promises</td></tr>
+<tr><td>Temptation</td><td>Resistance through God’s Word</td></tr>
+<tr><td>Spiritual laziness</td><td>Prayer and discipline</td></tr>
+<tr><td>False teaching</td><td>Sound doctrine</td></tr>
+<tr><td>Selfishness</td><td>Sacrificial service</td></tr></tbody></table>
+<p>Sometimes, the most difficult battlefield is within our own hearts.</p>
+<h3>C. We must fight through the strength God provides.</h3>
+<p>Before describing the armor of God, Paul established the source of the believer’s strength.</p>
+<p class="reference">Ephesians 6:10–11</p>
+<blockquote>Finally, my brethren, be strong in the Lord, and in the power of his might.</blockquote>
+<blockquote>Put on the whole armour of God, that ye may be able to stand against the wiles of the devil.</blockquote>
+<p>Notice the expression,</p>
+<blockquote><strong>“Be strong in the Lord.”</strong></blockquote>
+<p>Human determination eventually becomes exhausted.</p>
+<p>Human emotions constantly change.</p>
+<p>Human courage has limitations.</p>
+<p>But God’s strength is sufficient for the responsibilities He gives His people.</p>
+<p>God provides His Word to instruct us, prayer through which we express our dependence upon Him, the Holy Spirit to sanctify us, and fellow believers to encourage us.</p>
+<h3>Illustration — The Farmer and the Weeds</h3>
+<p>A farmer carefully prepares his land and plants good seeds.</p>
+<p>After several days, weeds begin to appear.</p>
+<p>He removes them.</p>
+<p>A few days later, more weeds appear.</p>
+<p>He removes them again.</p>
+<p>The farmer understands that removing weeds once does not permanently eliminate the problem.</p>
+<p>He must continually cultivate the ground until harvest.</p>
+<p>The same principle applies to our spiritual lives.</p>
+<p>Yesterday’s victory over temptation does not remove today’s need for vigilance.</p>
+<p>Yesterday’s prayer does not remove today’s need for dependence upon God.</p>
+<p>Yesterday’s faithfulness does not relieve us of today’s responsibility.</p>
+<p>This is part of progressive sanctification, the continuing work of God through which believers grow in holiness and increasingly turn away from sin.</p>
+<h3>Practical Applications and One-Liners</h3>
+<ul><li><strong>Never become so busy fighting others that you neglect the battle within your own heart.</strong> Examine your pride, bitterness, and personal motives.</li>
+<li><strong>Yesterday’s victory does not remove today’s need for grace.</strong> Maintain a consistent life of prayer, repentance, and Scripture reading.</li>
+<li><strong>The Christian battle requires divine strength.</strong> When you become weary, seek God’s help and receive encouragement from fellow believers.</li></ul>
+<h3>Transition</h3>
+<p>Had the passage ended with the words <em>“and slew the Philistines,”</em> we might have concluded that Shammah accomplished everything through his extraordinary abilities.</p>
+<p>But the final statement directs our attention toward the true source of his victory.</p>
+</section><section class="sermon-section" id="s6"><h2>IV. God Wrought a Great Victory</h2>
+<p class="subtitle">The sovereign power of God behind the faithfulness of His servants.</p>
+<blockquote>“…and the LORD wrought a great victory.” — 2 Samuel 23:12</blockquote>
+<h3>A. God was the ultimate author of the victory.</h3>
+<p>This is the theological climax of the entire passage.</p>
+<p>The word <strong>“wrought”</strong> means accomplished, performed, or brought about.</p>
+<p>Notice the change in the subject of the sentence.</p>
+<ul><li><strong>He</strong> stood.</li>
+<li><strong>He</strong> defended.</li>
+<li><strong>He</strong> fought.</li>
+<li><strong>The LORD</strong> wrought a great victory.</li></ul>
+<p>The writer recognizes Shammah’s actions while assigning the ultimate accomplishment to God.</p>
+<p>Interestingly, the same expression appears in the preceding account of Eleazar.</p>
+<p class="reference">2 Samuel 23:10</p>
+<blockquote>He arose, and smote the Philistines until his hand was weary, and his hand clave unto the sword: and the LORD wrought a great victory that day; and the people returned after him only to spoil.</blockquote>
+<p>Two different warriors.</p>
+<p>Two remarkable demonstrations of courage.</p>
+<p>One sovereign God who accomplished both victories.</p>
+<p>David himself acknowledged this truth in the previous chapter.</p>
+<p class="reference">2 Samuel 22:40</p>
+<blockquote>For thou hast girded me with strength to battle: them that rose up against me hast thou subdued under me.</blockquote>
+<p>God provided the strength for the battle and granted the victory over the enemy.</p>
+<p><strong>Even the strength with which we serve God is a gift from God.</strong></p>
+<h3>B. God’s sovereignty operates through human responsibility.</h3>
+<p>If God is sovereign, why must we work?</p>
+<p>If God determines the outcome, why must we pray?</p>
+<p>If God saves sinners, why must we preach the Gospel?</p>
+<p>If Christ builds His church, why must we labor in the ministry?</p>
+<p>Because the God who ordains the outcome also ordains the means through which He accomplishes it.</p>
+<table><thead><tr><th>Human Responsibility</th><th>Divine Sovereignty</th></tr></thead><tbody>
+<tr><td>Noah built the ark.</td><td>God preserved his family.</td></tr>
+<tr><td>David confronted Goliath.</td><td>God delivered the enemy into his hand.</td></tr>
+<tr><td>Shammah defended the field.</td><td>God wrought a great victory.</td></tr>
+<tr><td>Paul planted and Apollos watered.</td><td>God gave the increase.</td></tr></tbody></table>
+<p class="reference">1 Corinthians 3:6–7</p>
+<blockquote>I have planted, Apollos watered; but God gave the increase.</blockquote>
+<blockquote>So then neither is he that planteth any thing, neither he that watereth; but God that giveth the increase.</blockquote>
+<p>A preacher can explain the Gospel, but God alone can regenerate a spiritually dead sinner.</p>
+<p>A parent can teach the Scriptures, but God alone can transform the heart of a child.</p>
+<p>A church can faithfully proclaim the truth, but God alone can produce genuine spiritual growth.</p>
+<p>This truth should make us both diligent and humble.</p>
+<p>Diligent because God has given us responsibilities.</p>
+<p>Humble because every spiritual accomplishment depends upon His grace.</p>
+<h3>C. God’s victory is not always measured by immediate success.</h3>
+<p>God granted Shammah a visible military victory.</p>
+<p>However, Scripture does not promise that every faithful believer will experience an immediate favorable earthly outcome.</p>
+<p>Hebrews 11 records believers who subdued kingdoms, escaped danger, and experienced remarkable victories.</p>
+<p>The same chapter records believers who endured persecution, imprisonment, suffering, and death.</p>
+<p>Both groups were commended for their faith.</p>
+<p>A faithful parent may continue praying for a wayward child.</p>
+<p>A faithful preacher may preach for years and see very few conversions.</p>
+<p>A faithful congregation may experience the painful loss of its pastor.</p>
+<p>A faithful believer may endure prolonged illness.</p>
+<p>These circumstances do not necessarily indicate that God has abandoned His people.</p>
+<p>Sometimes, God displays His power by delivering us from suffering.</p>
+<p>At other times, He displays His grace by sustaining us through suffering.</p>
+<h3>Illustration — The Farmer and the Harvest</h3>
+<p>A farmer prepares the soil, plants the seeds, removes the weeds, and tends the crops.</p>
+<p>However, he cannot command the rain to fall or create life within the seed.</p>
+<p>If he refuses to plant because God controls the harvest, he has neglected his responsibility.</p>
+<p>If he believes the harvest depends entirely upon his own abilities, he has forgotten his dependence upon God.</p>
+<p>A faithful farmer works diligently and trusts humbly.</p>
+<p>That is how we must approach the work of the Lord.</p>
+<h3>Practical Applications and One-Liners</h3>
+<ul><li><strong>Our responsibility is faithfulness. The outcome belongs to God.</strong> Continue serving even when the results remain unseen.</li>
+<li><strong>God’s sovereignty gives us confidence to labor and humility when we succeed.</strong> Give Him the glory for every accomplishment.</li>
+<li><strong>God’s grace remains sufficient even when the battle continues.</strong> Trust His wisdom when His answers differ from your expectations.</li></ul>
+</section><section class="sermon-section" id="s7"><h2>Conclusion</h2>
+<h3>What Is Your Field of Lentils?</h3>
+<p>When we examine the life of Shammah, we discover that one ordinary field became the setting of an extraordinary testimony.</p>
+<p>His story can be summarized in four simple statements.</p>
+<table><thead><tr><th>The Life of Shammah</th><th>Our Christian Response</th></tr></thead><tbody>
+<tr><td>He stood.</td><td>Remain faithful.</td></tr>
+<tr><td>He defended.</td><td>Preserve what God has entrusted.</td></tr>
+<tr><td>He fought.</td><td>Persevere through spiritual opposition.</td></tr>
+<tr><td>God wrought a great victory.</td><td>Depend upon God’s sovereign power.</td></tr></tbody></table>
+<p>Now consider your own life.</p>
+<p>What has God entrusted to you?</p>
+<p>Perhaps it is your family, where you have become weary of praying and providing spiritual leadership.</p>
+<p>Perhaps it is your ministry, where you feel unnoticed, unappreciated, and exhausted.</p>
+<p>Perhaps it is your personal walk with God, where discouragement has gradually weakened your spiritual discipline.</p>
+<p>Perhaps it is the local church, where circumstances have changed and the future seems uncertain.</p>
+<p>There are seasons when those who once stood beside us are no longer there.</p>
+<p>We remember those who faithfully preached God’s Word, prayed for us, encouraged us, guided us, and carried responsibilities we may never have fully understood.</p>
+<p>We grieve because we loved them.</p>
+<p>But the God who sustained them remains with us today.</p>
+<p class="reference">Hebrews 13:7–8</p>
+<blockquote>Remember them which have the rule over you, who have spoken unto you the word of God: whose faith follow, considering the end of their conversation.</blockquote>
+<blockquote>Jesus Christ the same yesterday, and to day, and for ever.</blockquote>
+<p>We honor faithful servants of God by remembering the truth they taught and following their faith.</p>
+<p>We can grieve together while continuing to worship.</p>
+<p>We can acknowledge our weaknesses while supporting one another.</p>
+<p>We can prayerfully seek biblical leadership while continuing to serve according to our abilities.</p>
+<p><strong>The servant may have finished his course, but the Master remains faithful to His church.</strong></p>
+</section><section class="sermon-section" id="s8"><h2>Looking Beyond Shammah to Christ</h2>
+<p>As remarkable as the testimony of Shammah was, our ultimate hope rests in someone infinitely greater than Shammah.</p>
+<p><strong>Our Lord Jesus Christ.</strong></p>
+<p>When Jesus approached the cross, His disciples abandoned Him.</p>
+<p class="reference">Matthew 26:56</p>
+<blockquote>…Then all the disciples forsook him, and fled.</blockquote>
+<p>Yet Jesus continued toward Calvary.</p>
+<p>He knew the suffering that awaited Him.</p>
+<p>He knew the shame He would endure.</p>
+<p>He knew that He would bear the judgment deserved by sinners.</p>
+<p>Nevertheless, He willingly submitted Himself to the Father’s will.</p>
+<table><thead><tr><th>Shammah</th><th>Jesus Christ</th></tr></thead><tbody>
+<tr><td>The people fled.</td><td>His disciples forsook Him.</td></tr>
+<tr><td>He stood in the field.</td><td>Christ remained obedient unto death.</td></tr>
+<tr><td>He defended an earthly possession.</td><td>Christ laid down His life for His sheep.</td></tr>
+<tr><td>He fought against the Philistines.</td><td>Christ conquered sin and death.</td></tr>
+<tr><td>He experienced an earthly victory.</td><td>Christ secured eternal redemption.</td></tr></tbody></table>
+<p>We have all failed to stand when we should have stood.</p>
+<p>We have neglected responsibilities entrusted to us.</p>
+<p>We have surrendered to temptation.</p>
+<p>We have fallen short of God’s glory.</p>
+<p>But where we have failed, Jesus Christ perfectly obeyed.</p>
+<p>He lived the righteous life we could never live, died the death we deserved, and rose again in victory.</p>
+<p>Our salvation rests entirely upon His righteousness and finished work, received through faith.</p>
+<p class="reference">1 Corinthians 15:57–58</p>
+<blockquote>57 But thanks be to God, which giveth us the victory through our Lord Jesus Christ.</blockquote>
+<blockquote>58 Therefore, my beloved brethren, be ye stedfast, unmoveable, always abounding in the work of the Lord, forasmuch as ye know that your labour is not in vain in the Lord.</blockquote>
+<p>Notice the order of these verses.</p>
+<p>Verse 57 declares the victory God gives through Jesus Christ.</p>
+<p>Verse 58 calls believers to steadfastness and faithful service.</p>
+<p><strong>The victory comes before the command to labor.</strong></p>
+<p>Our faithfulness flows from the grace we have already received.</p>
+</section><section class="sermon-section" id="s9"><h2>Final Challenge</h2>
+<p>When others retreat, may God give us the conviction to <strong>STAND.</strong></p>
+<p>When what He has entrusted to us is threatened, may God give us the courage to <strong>DEFEND.</strong></p>
+<p>When opposition becomes overwhelming, may God give us the strength to <strong>FIGHT.</strong></p>
+<p>And when everything has been accomplished, may we humbly declare that <strong>THE LORD WROUGHT A GREAT VICTORY.</strong></p>
+</section><section class="sermon-section" id="s10"><h2>Closing Reflection</h2>
+<p><strong>If everyone who once stood beside you were gone, would your love for Christ and your confidence in His faithfulness be sufficient for you to remain standing on the ground He has entrusted to you?</strong></p>
+</section></article></main>
+<script>
+const el=id=>document.getElementById(id),root=document.documentElement;
+let size=1.25,dark=matchMedia('(prefers-color-scheme: dark)').matches;
+function adjust(d){size=Math.max(1,Math.min(2,size+d));root.style.setProperty('--script-size',size+'rem')}
+el('smaller').onclick=()=>adjust(-.125);el('larger').onclick=()=>adjust(.125);
+function theme(){root.dataset.theme=dark?'dark':'light';el('theme').setAttribute('aria-pressed',dark)}
+theme();el('theme').onclick=()=>{dark=!dark;theme()};
+el('jump').onchange=e=>{if(e.target.value)el(e.target.value).scrollIntoView();e.target.selectedIndex=0};
+document.querySelectorAll('[hidden]').forEach(x=>x.hidden=false);
+if(location.protocol==='file:')document.querySelector('.home').hidden=true;
+if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
