@@ -1,7 +1,7 @@
 const prefix = 'sermon-outlines-';
 // Bump the version whenever the library changes.
-const version = prefix + '4';
-const assets = ['index.html', 'learn-to-preach-in-practice.html', 'the-life-of-shammah.html', 'sermon.html', 'blueprint-for-spiritual-success.html',
+const version = prefix + '5';
+const assets = ['index.html', 'launch-out-into-the-deep.html', 'learn-to-preach-in-practice.html', 'the-life-of-shammah.html', 'sermon.html', 'blueprint-for-spiritual-success.html',
   'when-god-asks-us-to-let-go.pdf', 'blueprint-for-spiritual-success.pdf'];
 const urls = assets.map(file => new URL(file, self.registration.scope).href);
 self.addEventListener('install', event => event.waitUntil((async () => {

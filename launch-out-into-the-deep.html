@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Launch Out into the Deep | Luke 5:4</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #faf7f0;
+    --panel: #f1e9dd;
+    --ink: #28231e;
+    --muted: #5f554a;
+    --accent: #793e2c;
+    --line: #d8cbbb;
+    --script-size: 1.25rem;
+
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+      --paper: #201b18;
+      --panel: #302721;
+      --ink: #f5e9dc;
+      --muted: #d1bfb0;
+      --accent: #f3b79c;
+      --line: #5c4a3e;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #201b18;
+    --panel: #302721;
+    --ink: #f5e9dc;
+    --muted: #d1bfb0;
+    --accent: #f3b79c;
+    --line: #5c4a3e;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: system-ui, sans-serif; }
+  [hidden] { display: none !important; }
+  a { color: var(--accent); text-underline-offset: .18em; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .skip { position: absolute; z-index: 3; top: .5rem; left: 1rem; background: var(--paper); padding: .75rem; transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+  .toolbar { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .toolbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    max-width: 61rem;
+    padding: .55rem clamp(.75rem, 3vw, 1.5rem);
+    margin: auto;
+  }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+  button, select, .pdf-download {
+    min-height: 44px;
+    border-radius: .4rem;
+    padding: .42rem .65rem;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    background: var(--paper);
+    font: 600 .875rem/1.25 system-ui, sans-serif;
+  }
+  .pdf-download { display: inline-flex; align-items: center; text-decoration: none; }
+  button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--panel); }
+  button, select { cursor: pointer; }
+  button { min-width: 44px; }
+  button:disabled { opacity: .55; cursor: default; }
+  .jump { flex: 1 1 12rem; min-width: 0; }
+  .jump select { width: 100%; }
+  main { max-width: 51rem; margin: auto; padding: 0 clamp(1rem, 4vw, 2.25rem) 6rem; }
+  article { font: var(--script-size)/1.58 Georgia, serif; overflow-wrap: anywhere; }
+  .hero { padding: clamp(2rem, 6vw, 4.5rem) 0 1.8rem; border-bottom: 1px solid var(--line); }
+  .reference, .scripture-title { color: var(--accent); font: 700 .85em/1.4 system-ui, sans-serif; }
+  h1, h2, h3, h4, p, blockquote, figure { margin: 0; }
+  h1 { font-size: clamp(2rem, 5vw + .5rem, 4rem); line-height: 1.04; letter-spacing: -.035em; margin: .4em 0 .18em; }
+  h2 { font-size: 1.65em; line-height: 1.14; letter-spacing: -.025em; }
+  h3 { color: var(--accent); font: 700 1.03em/1.3 system-ui, sans-serif; margin: 1.8em 0 .55em; }
+  h4 { font-size: 1em; margin: 1em 0 .4em; }
+  .subtitle { color: var(--muted); font-size: 1.1em; line-height: 1.32; margin-top: .4em; }
+  .metadata { margin-top: 1.25em; font-size: .94em; }
+  .metadata p + p { margin-top: .5em; }
+  .outline { margin-top: 1.35em; }
+  .outline p { font: 700 .8em/1.3 system-ui, sans-serif; }
+  .outline ul { display: flex; flex-wrap: wrap; gap: .35rem .85rem; list-style: none; padding: 0; margin: .4rem 0 0; }
+  .outline a { display: inline-flex; align-items: center; min-height: 44px; font: 650 .8em/1.3 system-ui, sans-serif; }
+  .timing { margin-top: 1.1em; border: 1px solid var(--line); border-radius: .45rem; padding: .45em .85em; }
+  .timing summary { color: var(--accent); cursor: pointer; padding: .45em 0; }
+  .timing dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3em .65em; margin: .5em 0; }
+  .timing dd { margin: 0; text-align: end; }
+  .timing p { color: var(--muted); font-size: .9em; margin-bottom: .45em; }
+  .sermon-section { padding-top: clamp(1.8rem, 5vw, 3.25rem); }
+  .sermon-section + .sermon-section { margin-top: 2.4em; border-top: 1px solid var(--line); }
+  .section-heading { margin-bottom: .95em; }
+  .sermon-section:focus-visible { outline: none; }
+  .sermon-section:focus-visible .section-heading h2 { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .15em; }
+  .sermon-section > p + p { margin-top: .7em; }
+  figure, .one-liners, .transition, table { margin: 1em 0; }
+  figure, .transition, .reflection { padding: .75em .9em; background: var(--panel); border-inline-start: 3px solid var(--accent); }
+  figure blockquote { margin-top: .35em; }
+  blockquote p + p { margin-top: .5em; }
+  .one-liners { padding-inline-start: 1.35em; }
+  .one-liners li + li { margin-top: .35em; }
+  .transition { color: var(--muted); }
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .9em; }
+  th, td { padding: .55em .6em; border: 1px solid var(--line); vertical-align: top; text-align: start; }
+  thead, tbody th { background: var(--panel); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  @media (max-width: 42rem) {
+    .toolbar-inner { justify-content: space-between; column-gap: .4rem; }
+    .jump { flex-basis: 100%; }
+  }
+  @media (max-width: 22rem) {
+    .timing dl { grid-template-columns: 1fr; }
+    .timing dd { text-align: start; color: var(--muted); }
+  }
+  @media print {
+    :root, :root[data-theme], :root:not([data-theme]) {
+      color-scheme: light;
+      --paper: #fff;
+      --panel: #f1e9dd;
+      --ink: #28231e;
+      --muted: #5f554a;
+      --accent: #793e2c;
+      --line: #d8cbbb;
+    }
+    .toolbar, .outline, .skip { display: none !important; }
+    main { max-width: none; padding: 0; }
+    @page { size: letter; margin: .6in; @bottom-center { content: counter(page); font: 9pt system-ui, sans-serif; } }
+    article { font-size: 12pt; line-height: 1.45; }
+    .hero { padding: 0 0 1rem; }
+    .sermon-section { padding-top: 1.25rem; }
+    .sermon-section + .sermon-section { margin-top: 1.25rem; }
+    h1, h2, h3, h4 { break-after: avoid; }
+    details, figure, table, .section-heading, .reflection, #v2-closing { break-inside: avoid; }
+  }
+@media screen{.toolbar{position:sticky;top:0;z-index:5}section,main{scroll-margin-top:8.5rem}}blockquote{background:var(--panel);border-left:3px solid var(--accent);padding:.75em 1em;margin:.55em 0 1em}h3{margin:1.55em 0 .65em;color:var(--accent)}p.reference{margin-top:1.3em}table{table-layout:fixed;width:100%;font-size:.9em}th,td{overflow-wrap:anywhere}li{margin:.7em 0}strong,a{color:var(--accent)}.hero p{margin-top:.85em}#s10{font-size:1.12em} @media print{.home{display:none}}article{overflow-wrap:anywhere}h4{margin:1.4em 0 .5em}blockquote p{margin:.25em 0}</style>
+</head>
+<body>
+<a class="skip" href="#sermon">Skip to sermon</a>
+<header class="toolbar">
+  <div class="toolbar-inner">
+    <div class="controls" hidden>
+      <button type="button" id="smaller" aria-label="Decrease sermon text size">A−</button>
+      <button type="button" id="larger" aria-label="Increase sermon text size">A+</button>
+      <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">Dark</button>
+    </div>
+    <label class="jump" hidden>
+      <span class="sr-only">Jump to a sermon section</span>
+      <select id="jump">
+        <option value="">Jump to section…</option>
+<option value="s1">Main Text</option>
+<option value="s2">Introduction</option>
+<option value="s3">I. Trust In The Authority Of Christ</option>
+<option value="s4">II. Take A Step Of Faith</option>
+<option value="s5">III. Trust Christ With The Results</option>
+<option value="s6">Conclusion</option>
+<option value="s7">Personal Application And Challenge</option>
+<option value="s8">Gospel Invitation</option>
+<option value="s9">Closing Question</option>
+<option value="s10">Closing Prayer</option>
+</select></label></div></header>
+<main id="sermon"><article><header class="hero"><a class="home" href="index.html">← Sermon Outlines</a><p class="reference">Luke 5:4 (KJV)</p><h1>Launch Out into the Deep</h1><p class="subtitle">Moving Beyond Our Limitations Through Faith and Obedience</p></header>
+<section class="sermon-section" id="s1"><h2>Main Text</h2>
+<p><strong>Main Text: Luke 5:4 (KJV)</strong></p>
+<blockquote>
+<p>“Now when he had left speaking, he said unto Simon, Launch out into the deep, and let down your nets for a draught.”</p>
+</blockquote>
+<p><strong>Scripture Reading:</strong> Luke 5:1–11<br />
+<strong>Theme:</strong> Faith and Obedience<br />
+<strong>Suggested Preaching Duration:</strong> 30–40 minutes, including Scripture readings and illustrations.</p>
+<p><strong>Central Truth:</strong> A deeper Christian life begins when we trust the authority of God's Word, obey His commands despite our limitations, and surrender our lives to His greater purpose.</p>
+<p><strong>Sermon Objective:</strong> To encourage believers to move beyond their comfort zones, overcome discouragement, and exercise genuine faith through obedience to Christ.</p></section>
+<section class="sermon-section" id="s2"><h2>Introduction</h2>
+<p>Have you ever experienced doing everything you could, giving your best, sacrificing your time and strength, yet accomplishing nothing?</p>
+<p><em>Nasulayan ba ninyo nga naningkamot na mo pag-ayo, gihimo na ninyo ang tanan, apan murag walay resulta?</em></p>
+<ul>
+<li>You worked hard, but your efforts seemed wasted.</li>
+<li>You prayed faithfully, but your prayers seemed unanswered.</li>
+<li>You served the Lord, but you saw little fruit.</li>
+<li>You shared the Gospel, but nobody seemed interested.</li>
+<li>You tried to change, but you continued struggling.</li>
+</ul>
+<p>Sometimes, because of our disappointments, we begin to lose our enthusiasm and willingness to continue.</p>
+<p><em>Makaingon na lang ta, “Ginoo, kapoy na man. Gibuhat na nako ang tanan. Wala man gihapoy nahitabo.”</em></p>
+<p>This was similar to the experience of Simon Peter and his fellow fishermen.</p>
+<h4>The Background of Our Text</h4>
+<p>In Luke 5:1–11, we find that:</p>
+<ul>
+<li>The people gathered to hear the Word of God.</li>
+<li>The fishermen had left their boats and were washing their nets.</li>
+<li>They had labored throughout the night and caught nothing.</li>
+<li>Jesus entered Simon's boat and used it to teach the people.</li>
+<li>After teaching, Jesus instructed Simon to return to the water and let down the nets.</li>
+</ul>
+<p>Consider their situation.</p>
+<p>They were <strong>experienced</strong>, yet unsuccessful.</p>
+<p>They were <strong>hardworking</strong>, yet empty-handed.</p>
+<p>They were <strong>physically exhausted</strong>, yet Jesus called them to act again.</p>
+<p>They were already washing their nets, preparing to finish their work.</p>
+<p>But Jesus was not finished with them.</p>
+<p><strong>What appeared to be the end of their labor became the beginning of a life-changing encounter with Christ.</strong></p>
+<p>Mga igsoon, sometimes we are ready to give up when God still has something to teach us.</p>
+<h4>Transitional Question</h4>
+<p><strong>What spiritual lessons can we learn from the command of Jesus to launch out into the deep?</strong></p>
+<p>There are three important lessons that we need to understand and practice.</p></section>
+<section class="sermon-section" id="s3"><h2>I. Trust In The Authority Of Christ</h2>
+<h4>“Now when he had left speaking, he said unto Simon…”</h4>
+<h3>A. TEACH — Recognize Who Is Speaking</h3>
+<p>Before we focus on what was commanded, we must first recognize who gave the command.</p>
+<p>It was Jesus Christ.</p>
+<p>Simon Peter was an experienced fisherman. Fishing was his livelihood. He understood the work because he had spent his life doing it.</p>
+<p>Yet Jesus was telling him when and where to fish.</p>
+<p>From a human perspective, Peter had reasons to question the instruction.</p>
+<p>He could have said:</p>
+<ul>
+<li>Lord, we have already tried.</li>
+<li>Lord, we have been working all night.</li>
+<li>Lord, we know how to fish.</li>
+<li>Lord, we are already tired.</li>
+<li>Lord, we have already washed our nets.</li>
+</ul>
+<p>But Peter needed to recognize that the One speaking to him possessed authority greater than his personal knowledge and experience.</p>
+<h4>1. God's wisdom is greater than our understanding.</h4>
+<p><strong>Proverbs 3:5–6 (KJV)</strong></p>
+<blockquote>
+<p>“Trust in the LORD with all thine heart; and lean not unto thine own understanding.</p>
+<p>In all thy ways acknowledge him, and he shall direct thy paths.”</p>
+</blockquote>
+<p>There is nothing wrong with education, knowledge, experience, and careful planning.</p>
+<p>The problem begins when we place greater confidence in them than in the Word of God.</p>
+<p><em>Usahay mas mosalig pa kita sa atong kaugalingong kaalam kaysa sa kaalam sa Dios.</em></p>
+<p>We say:</p>
+<ul>
+<li>Based on my experience, it will not work.</li>
+<li>Based on my financial situation, it is impossible.</li>
+<li>Based on my ability, I cannot do it.</li>
+<li>Based on what happened before, there is no hope.</li>
+</ul>
+<p>But our understanding is limited.</p>
+<p>God sees what we cannot see.</p>
+<p>God knows what we do not know.</p>
+<h4>2. God's Word must be the foundation of our faith.</h4>
+<p><strong>Romans 10:17 (KJV)</strong></p>
+<blockquote>
+<p>“So then faith cometh by hearing, and hearing by the word of God.”</p>
+</blockquote>
+<p>Our faith should not be founded upon:</p>
+<ul>
+<li>Our feelings</li>
+<li>Our circumstances</li>
+<li>Our personal abilities</li>
+<li>Other people's opinions</li>
+<li>Our previous experiences</li>
+</ul>
+<p>Our faith must be founded upon the Word of God.</p>
+<p>Peter's confidence was eventually expressed in his answer in verse 5:</p>
+<p><strong>“Nevertheless at thy word…”</strong></p>
+<p>That was the foundation of his obedience.</p>
+<h3>B. PRACTICE — Allow God's Word to Govern Your Decisions</h3>
+<p>How do we practice this truth in our daily lives?</p>
+<h4>1. In our personal decisions</h4>
+<p>Before making an important decision, ask:</p>
+<ul>
+<li>What does the Bible say?</li>
+<li>Will this decision honor God?</li>
+<li>Am I following biblical principles or personal desires?</li>
+</ul>
+<h4>2. In our family life</h4>
+<p>When misunderstandings arise, will we follow our emotions or God's instruction concerning forgiveness, patience, and love?</p>
+<h4>3. In our financial life</h4>
+<p>Will we maintain honesty, generosity, and faithful stewardship even when circumstances are difficult?</p>
+<h4>4. In our Christian service</h4>
+<p>Will we continue serving the Lord even when we do not immediately see the results?</p>
+<p><em>Dili lang kay maminaw kita sa Pulong sa Dios kada Domingo, kondili tugotan nato nga ang Iyang Pulong maoy magdumala sa atong kinabuhi kada adlaw.</em></p>
+<h4>Illustration: The Passenger and the Pilot</h4>
+<p>When we board an airplane, most of us do not understand how to operate it.</p>
+<p>We do not know how to navigate through clouds or respond to changing weather conditions.</p>
+<p>Yet we sit down and entrust ourselves to the pilot.</p>
+<p>Why?</p>
+<p>Because we recognize that the pilot knows more about flying than we do.</p>
+<p>If we can entrust ourselves to a human pilot who is imperfect, how much more should we trust our perfect and all-knowing God?</p>
+<h4>Personal Examination</h4>
+<p><strong>When God's Word conflicts with your personal understanding, which one has the final authority in your life?</strong></p>
+<h4>Key Statement</h4>
+<blockquote>
+<p><strong>Genuine faith begins when God's Word becomes more authoritative than our own understanding.</strong></p>
+</blockquote></section>
+<section class="sermon-section" id="s4"><h2>II. Take A Step Of Faith</h2>
+<h4>“Launch out into the deep…”</h4>
+<h3>A. TEACH — Faith Requires Obedient Action</h3>
+<p>Notice that Jesus did not simply tell Peter to believe that there were fish in the water.</p>
+<p>He commanded him to move.</p>
+<p>He had to leave the shoreline and return to the place where he had experienced disappointment.</p>
+<p>There is an interesting progression in this passage:</p>
+<ul>
+<li><strong>Verse 3:</strong> Jesus asked Simon to move a little from the land.</li>
+<li><strong>Verse 4:</strong> Jesus commanded Simon to launch out into the deep.</li>
+<li><strong>Verse 11:</strong> Simon and his companions forsook all and followed Christ.</li>
+</ul>
+<p>The boat that Jesus used for teaching became the place where Peter learned a personal lesson about faith.</p>
+<h4>1. Faith requires moving beyond our comfort zone.</h4>
+<p>The shoreline represents, by way of application, the place where we feel comfortable and secure.</p>
+<p>The deep represents those situations where obedience requires greater dependence upon God.</p>
+<p><em>Daghan kanato ang gusto nga mosunod sa Ginoo basta dili lang kita mahasol, dili lang kita makagasto, ug dili lang kita makasakripisyo.</em></p>
+<p>We want to serve God:</p>
+<ul>
+<li>As long as it is convenient.</li>
+<li>As long as we have extra time.</li>
+<li>As long as it does not affect our personal plans.</li>
+<li>As long as everything is comfortable.</li>
+</ul>
+<p>But following Christ sometimes requires sacrifice.</p>
+<p><strong>2 Corinthians 5:7 (KJV)</strong></p>
+<blockquote>
+<p>“For we walk by faith, not by sight:”</p>
+</blockquote>
+<p>Walking by faith does not mean acting recklessly or treating every personal ambition as God's command.</p>
+<p>It means obeying what God has clearly revealed even when we cannot see the outcome.</p>
+<h4>2. Faith requires overcoming past disappointments.</h4>
+<p><strong>Luke 5:5 (KJV)</strong></p>
+<blockquote>
+<p>“And Simon answering said unto him, Master, we have toiled all the night, and have taken nothing: nevertheless at thy word I will let down the net.”</p>
+</blockquote>
+<p>Notice three realities in Peter's response:</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Spiritual Lesson</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>We have toiled all the night</td>
+<td>The reality of exhaustion</td>
+</tr>
+<tr>
+<td>And have taken nothing</td>
+<td>The reality of disappointment</td>
+</tr>
+<tr>
+<td>Nevertheless at thy word</td>
+<td>The response of faith</td>
+</tr>
+</tbody>
+</table>
+<p>Peter did not deny his circumstances.</p>
+<p>He acknowledged them, but he did not allow them to become the final reason for disobedience.</p>
+<p>The turning point was the word:</p>
+<h3>NEVERTHELESS</h3>
+<p>In other words:</p>
+<ul>
+<li>I am tired, nevertheless I will obey.</li>
+<li>I am disappointed, nevertheless I will trust.</li>
+<li>I do not understand, nevertheless I will follow.</li>
+<li>I have failed before, nevertheless I will remain faithful.</li>
+</ul>
+<p><em>Kapoy na ko, apan tungod kay Ikaw ang nagsulti, mosunod gihapon ako.</em></p>
+<p><strong>Faith does not ignore the reality of our circumstances. Faith recognizes that Christ has greater authority than our circumstances.</strong></p>
+<h4>3. Faith must be demonstrated through action.</h4>
+<p><strong>James 1:22 (KJV)</strong></p>
+<blockquote>
+<p>“But be ye doers of the word, and not hearers only, deceiving your own selves.”</p>
+</blockquote>
+<p>Peter could have listened to the entire teaching of Jesus and still refused to launch out.</p>
+<p>Hearing the Word is important, but hearing alone is incomplete.</p>
+<p>What we learn must influence how we live.</p>
+<h3>B. PRACTICE — Move From Hearing to Doing</h3>
+<p>There are areas in our Christian lives where we need to launch out into the deep.</p>
+<h4>1. From occasional prayer to a consistent prayer life</h4>
+<p><strong>1 Thessalonians 5:17</strong></p>
+<p>Do not pray only when you have problems.</p>
+<p>Develop a daily fellowship with God.</p>
+<h4>2. From merely attending church to actively serving God</h4>
+<p><strong>1 Peter 4:10</strong></p>
+<p>God has given believers gifts and opportunities to minister to others.</p>
+<p>Ask yourself:</p>
+<p><em>Unsa may akong mahimo aron makatabang sa buluhaton sa Ginoo?</em></p>
+<h4>3. From knowing the Gospel to sharing the Gospel</h4>
+<p><strong>Mark 16:15</strong></p>
+<p>Perhaps you have been attending church for many years, but you have never personally shared the Gospel with another person.</p>
+<p>Start with someone you know:</p>
+<ul>
+<li>A family member</li>
+<li>A friend</li>
+<li>A neighbor</li>
+<li>A workmate</li>
+<li>A classmate</li>
+</ul>
+<h4>4. From holding resentment to practicing forgiveness</h4>
+<p><strong>Ephesians 4:32</strong></p>
+<p>Sometimes the deepest water we need to enter is not a new ministry but an unresolved relationship.</p>
+<p>Perhaps God is dealing with your pride, bitterness, or unwillingness to forgive.</p>
+<h4>5. From discouragement to renewed faithfulness</h4>
+<p><strong>Galatians 6:9 (KJV)</strong></p>
+<blockquote>
+<p>“And let us not be weary in well doing: for in due season we shall reap, if we faint not.”</p>
+</blockquote>
+<p>You may have been praying for your family for years.</p>
+<p>You may have been serving without recognition.</p>
+<p>You may have been witnessing without seeing anyone respond.</p>
+<p>Do not allow disappointment to become an excuse for abandoning what God has commanded.</p>
+<h4>Illustration: The Farmer</h4>
+<p>A farmer prepares the ground, plants the seed, and patiently waits.</p>
+<p>He does not dig up the seed every morning simply because he cannot see immediate growth.</p>
+<p>He understands that there are things happening beneath the soil that he cannot yet see.</p>
+<p>In the same way, our responsibility is to faithfully plant and water, while God gives the increase.</p>
+<p><strong>Read: 1 Corinthians 3:6–7.</strong></p>
+<h4>Personal Examination</h4>
+<p><strong>What command of God have you already heard and understood but have not yet put into practice?</strong></p>
+<h4>Key Statement</h4>
+<blockquote>
+<p><strong>The depth of our faith is demonstrated by the extent of our obedience.</strong></p>
+</blockquote></section>
+<section class="sermon-section" id="s5"><h2>III. Trust Christ With The Results</h2>
+<h4>“And let down your nets for a draught.”</h4>
+<p>The word <strong>draught</strong> in this passage refers to a catch of fish.</p>
+<p>Jesus gave Simon a specific responsibility.</p>
+<p>He was to let down the nets.</p>
+<p>But Simon could not command the fish to enter those nets.</p>
+<h3>A. TEACH — Recognize the Difference Between Our Responsibility and God's Sovereignty</h3>
+<h4>1. Our responsibility is obedience.</h4>
+<p>Peter had to:</p>
+<ul>
+<li>Prepare the boat.</li>
+<li>Launch out into the deep.</li>
+<li>Let down the nets.</li>
+<li>Respond to the command of Christ.</li>
+</ul>
+<p>These were things he could do.</p>
+<p>However, producing the miraculous catch was beyond his ability.</p>
+<p><strong>Luke 5:6–7</strong> records that they caught such a great multitude of fish that their net began to break, requiring assistance from their partners.</p>
+<p>Both boats became so full that they began to sink.</p>
+<p>What they could not accomplish through an entire night of labor, Christ accomplished through His divine power.</p>
+<h4>2. God alone gives the increase.</h4>
+<p><strong>1 Corinthians 3:6–7 (KJV)</strong></p>
+<blockquote>
+<p>“I have planted, Apollos watered; but God gave the increase.</p>
+<p>So then neither is he that planteth any thing, neither he that watereth; but God that giveth the increase.”</p>
+</blockquote>
+<p>This is an important principle in Christian service.</p>
+<table>
+<thead>
+<tr>
+<th>Our Responsibility</th>
+<th>God's Work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Share the Gospel</td>
+<td>Convict and save sinners</td>
+</tr>
+<tr>
+<td>Teach God's Word</td>
+<td>Transform hearts</td>
+</tr>
+<tr>
+<td>Pray faithfully</td>
+<td>Answer according to His will</td>
+</tr>
+<tr>
+<td>Plant and water</td>
+<td>Give the increase</td>
+</tr>
+<tr>
+<td>Obey His commands</td>
+<td>Determine the outcome</td>
+</tr>
+</tbody>
+</table>
+<p>Mga igsoon, usahay ma-discourage kita tungod kay gusto nato nga makita dayon ang resulta sa atong paghago.</p>
+<p>But God has called us to be faithful.</p>
+<p>He has not given us control over every outcome.</p>
+<p><strong>1 Corinthians 4:2 (KJV)</strong></p>
+<blockquote>
+<p>“Moreover it is required in stewards, that a man be found faithful.”</p>
+</blockquote>
+<h4>3. God's greater purpose is our spiritual transformation.</h4>
+<p>We must be careful not to misunderstand this passage.</p>
+<p>Jesus was not establishing a formula that guarantees financial prosperity or material success whenever we obey Him.</p>
+<p>The greatest miracle in this passage was not simply that empty nets became full.</p>
+<p>It was that fishermen became followers of Christ.</p>
+<p>Notice Peter's response.</p>
+<p><strong>Luke 5:8 (KJV)</strong></p>
+<blockquote>
+<p>“When Simon Peter saw it, he fell down at Jesus' knees, saying, Depart from me; for I am a sinful man, O Lord.”</p>
+</blockquote>
+<p>Peter did not respond by asking Jesus to become his fishing business partner.</p>
+<p>He became conscious of his own sinfulness in the presence of the Lord.</p>
+<p>The miracle produced:</p>
+<ul>
+<li><strong>Humility</strong> — He fell at Jesus' knees.</li>
+<li><strong>Conviction</strong> — He acknowledged his sinfulness.</li>
+<li><strong>Reverence</strong> — He recognized Jesus as Lord.</li>
+<li><strong>Surrender</strong> — He eventually left everything to follow Him.</li>
+</ul>
+<p>Then Jesus revealed His greater purpose.</p>
+<p><strong>Luke 5:10 (KJV)</strong></p>
+<blockquote>
+<p>“And Jesus said unto Simon, Fear not; from henceforth thou shalt catch men.”</p>
+</blockquote>
+<p>Jesus was preparing Peter for something greater than catching fish.</p>
+<p>He was calling him to participate in reaching souls.</p>
+<h4>The Remarkable Ending</h4>
+<p><strong>Luke 5:11 (KJV)</strong></p>
+<blockquote>
+<p>“And when they had brought their ships to land, they forsook all, and followed him.”</p>
+</blockquote>
+<p>Think about this.</p>
+<p>They had just experienced an extraordinary catch of fish.</p>
+<p>This could have been a tremendous business opportunity.</p>
+<p>Yet they left everything and followed Jesus.</p>
+<p><strong>They discovered that the One who provided the blessing was more valuable than the blessing itself.</strong></p>
+<h3>B. PRACTICE — Seek the Lord Above His Blessings</h3>
+<h4>1. Serve God even when results are not visible.</h4>
+<p>Do not measure your faithfulness solely by attendance, recognition, numbers, or immediate success.</p>
+<h4>2. Give God the glory when results are visible.</h4>
+<p>When God blesses your ministry, family, business, or personal life, remember the source of those blessings.</p>
+<p>Do not allow God's blessings to produce pride.</p>
+<h4>3. Allow God's blessings to strengthen your commitment.</h4>
+<p>Sometimes people become faithful when they have problems but forget God when their problems are resolved.</p>
+<ul>
+<li>When unemployed, they pray.</li>
+<li>When employed, they become too busy for God.</li>
+<li>When sick, they seek the Lord.</li>
+<li>When healthy, they neglect Him.</li>
+<li>When financially struggling, they depend upon God.</li>
+<li>When financially comfortable, they depend upon themselves.</li>
+</ul>
+<p><em>Ayaw tugoti nga ang panalangin nga gikan sa Dios mahimong hinungdan nga ikaw mopahilayo sa Dios.</em></p>
+<h4>4. Use your life to reach others for Christ.</h4>
+<p>God can use your:</p>
+<ul>
+<li>Profession</li>
+<li>Business</li>
+<li>Talents</li>
+<li>Education</li>
+<li>Resources</li>
+<li>Personal testimony</li>
+<li>Relationships</li>
+</ul>
+<p>Whatever God has entrusted to you can become an opportunity to introduce others to Jesus Christ.</p>
+<p>Peter had a boat.</p>
+<p>Jesus used it.</p>
+<p><strong>What do you have that you are willing to surrender for the Master's use?</strong></p>
+<h4>Personal Examination</h4>
+<p><strong>Are you following Jesus because of what He can give you, or because of who He is?</strong></p>
+<h4>Key Statement</h4>
+<blockquote>
+<p><strong>The greatest blessing of obedience is not what we receive from Christ, but what we become as we follow Christ.</strong></p>
+</blockquote></section>
+<section class="sermon-section" id="s6"><h2>Conclusion</h2>
+<p>Let us return to our main text.</p>
+<p>Luke 5:4 teaches us three important spiritual responsibilities.</p>
+<table>
+<thead>
+<tr>
+<th>Biblical Command</th>
+<th>Spiritual Principle</th>
+<th>Practical Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>He said unto Simon</td>
+<td>Trust in the authority of Christ</td>
+<td>Believe His Word</td>
+</tr>
+<tr>
+<td>Launch out into the deep</td>
+<td>Take a step of faith</td>
+<td>Obey His Word</td>
+</tr>
+<tr>
+<td>Let down your nets</td>
+<td>Trust Christ with the results</td>
+<td>Remain faithful to His Word</td>
+</tr>
+</tbody>
+</table>
+<p>Peter began with:</p>
+<ul>
+<li>An empty net</li>
+<li>An exhausted body</li>
+<li>An unsuccessful night</li>
+</ul>
+<p>But he ended with:</p>
+<ul>
+<li>A greater understanding of Christ</li>
+<li>A deeper awareness of his sinfulness</li>
+<li>A new purpose in life</li>
+<li>A willingness to surrender everything</li>
+</ul>
+<p>The empty net was not the end of Peter's story.</p>
+<p>It became the setting in which Christ taught him a lesson that changed his life.</p>
+<p>Mga igsoon, tingali karong adlawa adunay mga bahin sa inyong kinabuhi nga sama sa walay sulod nga pukot.</p>
+<p>You have prayed.</p>
+<p>You have worked.</p>
+<p>You have sacrificed.</p>
+<p>You have waited.</p>
+<p>And perhaps you are already washing your nets, preparing to give up.</p>
+<p>But before you give up, consider what God has already commanded you in His Word.</p>
+<p>Will you continue to trust Him?</p>
+<p>Will you continue to obey Him?</p>
+<p>Will you continue to serve Him?</p>
+<p>Even when you cannot see the results?</p>
+<p>Remember Peter's response:</p>
+<p><strong>“Nevertheless at thy word I will let down the net.”</strong></p></section>
+<section class="sermon-section" id="s7"><h2>Personal Application And Challenge</h2>
+<p>I would like everyone to consider three questions.</p>
+<h4>1. What do I need to believe?</h4>
+<p>Is there a truth from God's Word that I am struggling to trust because of my present circumstances?</p>
+<h4>2. What do I need to obey?</h4>
+<p>Is there a command from God's Word that I have been postponing because of fear, inconvenience, or discouragement?</p>
+<h4>3. What do I need to surrender?</h4>
+<p>Is there something in my life that I value more than following Jesus Christ?</p>
+<h4>This Week's Spiritual Challenge</h4>
+<p>Identify one specific area where you need to put God's Word into practice.</p>
+<ul>
+<li>One person you need to forgive.</li>
+<li>One soul you need to witness to.</li>
+<li>One ministry you need to participate in.</li>
+<li>One sinful habit you need to forsake.</li>
+<li>One spiritual discipline you need to establish.</li>
+<li>One responsibility you need to fulfill faithfully.</li>
+</ul>
+<p>Do not simply leave this place saying, <em>“Nindot ang mensahe.”</em></p>
+<p>Leave this place with a decision:</p>
+<p><strong>“Ginoo, tungod sa Imong Pulong, mosunod ako.”</strong></p></section>
+<section class="sermon-section" id="s8"><h2>Gospel Invitation</h2>
+<p>Perhaps you are here today, and you have been trying to reach God through your own efforts, religion, good works, or personal righteousness.</p>
+<p>Like Peter, you must first recognize your sinful condition before a holy God.</p>
+<p><strong>Romans 3:23 (KJV)</strong></p>
+<blockquote>
+<p>“For all have sinned, and come short of the glory of God;”</p>
+</blockquote>
+<p>Jesus Christ died for our sins, was buried, and rose again the third day.</p>
+<p>Salvation is not something we earn through good works or religious service.</p>
+<p>It is God's gift received through faith in Jesus Christ.</p>
+<p><strong>Ephesians 2:8–9 (KJV)</strong></p>
+<blockquote>
+<p>“For by grace are ye saved through faith; and that not of yourselves: it is the gift of God:</p>
+<p>Not of works, lest any man should boast.”</p>
+</blockquote>
+<p>Would you repent and place your faith in Jesus Christ today?</p>
+<p>And for those who are already saved, are you willing to surrender your life more fully to the Lord?</p></section>
+<section class="sermon-section" id="s9"><h2>Closing Question</h2>
+<p><strong>If Jesus is worthy of your trust for your eternal salvation, is He not also worthy of your trust and obedience in your daily life?</strong></p>
+<p><em>Kung misalig kita kang Jesus alang sa atong walay kataposang kaluwasan, nganong maglisod man kita sa pagsalig Kaniya sa atong adlaw-adlaw nga pagkinabuhi?</em></p></section>
+<section class="sermon-section" id="s10"><h2>Closing Prayer</h2>
+<p>Heavenly Father, forgive us for the times when we have trusted our own understanding more than Your Word.</p>
+<p>Forgive us when we have allowed fear, disappointment, and exhaustion to hinder our obedience.</p>
+<p>Give us the faith to trust You, the courage to obey You, and the humility to surrender the results to You.</p>
+<p>Teach us to remain faithful even when our nets appear empty. May we desire Your presence more than Your provisions and Your purpose more than our personal ambitions.</p>
+<p>Use our lives, our abilities, and everything we possess for Your glory and for the salvation of souls.</p>
+<p>In Jesus' name, Amen.</p>
+<p><strong>Final Preaching Thought:</strong></p>
+<blockquote>
+<p><strong>Empty nets are not a reason to abandon Christ. Full nets are not a reason to forget Christ. Whether our nets are empty or full, our greatest calling is to follow Christ.</strong></p>
+</blockquote></section>
+</article></main>
+<script>
+const el=id=>document.getElementById(id),root=document.documentElement;
+let size=1.25,dark=matchMedia('(prefers-color-scheme: dark)').matches;
+function adjust(d){size=Math.max(1,Math.min(2,size+d));root.style.setProperty('--script-size',size+'rem')}
+el('smaller').onclick=()=>adjust(-.125);el('larger').onclick=()=>adjust(.125);
+function theme(){root.dataset.theme=dark?'dark':'light';el('theme').setAttribute('aria-pressed',dark)}
+theme();el('theme').onclick=()=>{dark=!dark;theme()};
+el('jump').onchange=e=>{if(e.target.value)el(e.target.value).scrollIntoView();e.target.selectedIndex=0};
+document.querySelectorAll('[hidden]').forEach(x=>x.hidden=false);
+if(location.protocol==='file:')document.querySelector('.home').hidden=true;
+if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
